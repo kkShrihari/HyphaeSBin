@@ -310,7 +310,7 @@ DEFAULT_CONFIG: Dict = {
     # evidence step 11 can combine with coverage/GC/classification to flag a
     # contig 'uncertain'. It is NOT the pipeline's canonical TNF feature for
     # the β-VAE encoder — that is a separate module's job (e.g.
-    # hyphaesbin/composition/TNF_gene/tnf_gene.py), computed once on
+    # hyphaesbin/composition/tnf_gene/tnf_gene.py), computed once on
     # final_clean.fasta, with its own performance/definition choices. Running
     # two independent 136-dim TNF implementations against the same contigs
     # risks the two silently diverging (different k-mer counting edge cases,
@@ -326,7 +326,7 @@ DEFAULT_CONFIG: Dict = {
                                           # dim np.ndarray, canonical-tetramer-
                                           # ordered. Pass the encoder module's
                                           # actual function here (e.g.
-                                          # `from hyphaesbin.composition.TNF_gene.tnf_gene
+                                          # `from hyphaesbin.composition.tnf_gene.tnf_gene
                                           #  import compute_tnf_vector` then
                                           # `config["tnf_vector_fn"] = compute_tnf_vector`)
                                           # to make step 11 use the SAME TNF
@@ -3103,7 +3103,7 @@ def step10_adaptive_filter(fasta, coverage_tsv, depth_cols, breadth_cols, outdir
 # preprocessing.py keeps working as a standalone script without depending on
 # the rest of the HyphaeSBin package tree, NOT because preprocessing should
 # own a second definition of TNF long-term. If the encoder module's TNF
-# function (e.g. hyphaesbin/composition/TNF_gene/tnf_gene.py) is available at
+# function (e.g. hyphaesbin/composition/tnf_gene/tnf_gene.py) is available at
 # call time, wire it in via config['tnf_vector_fn'] instead of relying on
 # this copy — two independently-maintained 136-dim TNF implementations over
 # the same contigs is exactly the kind of quiet divergence that's easy to

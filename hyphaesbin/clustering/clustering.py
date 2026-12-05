@@ -286,7 +286,7 @@ class ClusteringConfig:
                                             # launching `eukcc --db ""`).
     eukcc_conda_env:          str   = "eukcc"
     eukcc_scratch_dir:        str   = "/tmp"   # v8.1: `eukcc single` runs here (Bus error seen on
-                                               # /DATA_LUN); results are copied back into outdir
+                                               # network storage); results are copied back into outdir
     eukcc_min_eukaryote_fraction: float = 0.5  # FIX 32 (v7.6): NEW field. A bin is only
                                                 # submitted to EukCC if the fraction of its
                                                 # contigs classified "eukaryote" (via the
@@ -2700,7 +2700,7 @@ def run_eukcc(bins_dir: Path, outdir: Path, cfg: ClusteringConfig, label: str = 
         any_failed = False
         eukcc_fp_path.unlink(missing_ok=True)
         eukcc_csv.unlink(missing_ok=True)
-        # v8.1: run in a scratch dir (Bus error seen when EukCC wrote to /DATA_LUN), with a
+        # v8.1: run in a scratch dir (Bus error seen when EukCC wrote to network storage), with a
         # NOT-yet-existing --out path (stale/pre-created out dirs broke EukCC before), --suffix
         # only if this EukCC build supports it, and the stderr tail logged on failure.
         import tempfile
@@ -2975,7 +2975,7 @@ def run_eukcc_merge(bins_dir: Path, bin_paths: Dict[str, str], outdir: Path,
     for lt in link_tables:
         with open(lt, newline="") as f:
             reader = csv.reader(f)
-            header = next(reader, None)
+            next(reader, None)  # skip header row
             for row in reader:
                 if len(row) < 3:
                     continue
@@ -3524,7 +3524,6 @@ def run_clustering(
     # pipeline CONTINUES with the next stage (it never stops at raw HDBSCAN).
     # ------------------------------------------------------------------------------------------------
     from hyphaesbin.clustering.quality_gate import QualityGate, StageMetrics, GateSettings, STAGE_PARAMS
-    import dataclasses as _dc
     stage_dir = outdir / "stage_assignments"
     stage_dir.mkdir(parents=True, exist_ok=True)
     meta_dir = stage_dir / "meta"                      # non-stage arrays live here, NOT next to the stages

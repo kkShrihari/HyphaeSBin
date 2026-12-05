@@ -29,7 +29,6 @@ Design (nothing in encoder.py / clustering.py logic is changed):
     checkpoints, clustering via a marker holding a fingerprint of its inputs and ClusteringConfig.
 """
 import dataclasses
-import filecmp
 import hashlib
 import json
 import os
@@ -130,7 +129,7 @@ def _marker_reason(marker: Path, fp: str) -> str:
     if not marker.exists():
         return "no cache marker (never finished in this folder)"
     try:
-        from hyphaesbin.utils.checkpoint import fp_change_reason, _FP_PARTS
+        from hyphaesbin.utils.checkpoint import fp_change_reason
         m = json.loads(marker.read_text())
         if m.get("fp") == fp:
             return "fingerprint matches"

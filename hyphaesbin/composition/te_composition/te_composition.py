@@ -169,7 +169,7 @@ config.yaml parameters:
 import gzip
 import hashlib
 import json
-import re
+import shlex
 import shutil
 import subprocess
 import time
@@ -366,16 +366,9 @@ def _tool_version(cmd: List[str]) -> str:
 # =============================================================================
 
 def run_cmd(cmd: str, log_file: Optional[str] = None, allow_fail: bool = False):
-    """Runs `cmd` via the shell. Known, acknowledged deferred-hardening
-    item: shell=True means any unsanitized value interpolated into `cmd`
-    (e.g. a config-supplied path) is executed by the shell rather than
-    passed as a literal argv token. Not fixed in this pass — every caller
-    in this module builds `cmd` from this pipeline's own config values
-    (paths, thresholds), not untrusted external input, so the immediate
-    risk is low, but switching to shell=False + an argv list (dropping
-    shell features like `f'--format-output "..."'` quoting) is the
-    correct long-term fix and should happen before this function is ever
-    fed a value that isn't fully pipeline-controlled."""
+    """Runs `cmd` via the shell (needed for the quoted --format-output argument).
+    Callers pass every interpolated path through shlex.quote, so paths with
+    spaces or shell-special characters are safe."""
     log.info(f"CMD: {cmd[:220]}...")
     try:
         if log_file:
@@ -717,7 +710,8 @@ def run_mmseqs2_search(
 
     cmd = (
         f"mmseqs easy-search "
-        f"{scaffold} {te_fasta} {hits_tsv} {tmp_dir} "
+        f"{shlex.quote(str(scaffold))} {shlex.quote(str(te_fasta))} "
+        f"{shlex.quote(str(hits_tsv))} {shlex.quote(str(tmp_dir))} "
         f"--search-type 3 "
         f"--threads {threads} "
         f"-s {sensitivity} "
@@ -729,8 +723,8 @@ def run_mmseqs2_search(
         f"--max-seq-len {max_seq_len} "
         f"--strand 2 "
         + (f"--split-memory-limit {split_memory_limit} " if split_memory_limit else "")
-        + f'--format-output "query,target,pident,alnlen,mismatch,gapopen,'
-        f'qstart,qend,tstart,tend,evalue,bits"'
+        + '--format-output "query,target,pident,alnlen,mismatch,gapopen,'
+        'qstart,qend,tstart,tend,evalue,bits"'
     )
     run_cmd(cmd, log_file)
     _scan_log_for_failure_markers(log_file, "MMseqs2")
@@ -1210,7 +1204,7 @@ def run_te_composition(
     log.info("║" + " "*10 + "TE COMPOSITION V33 — UNIFIED MODULE" + " "*23 + "║")
     log.info("╚" + "═"*68 + "╝")
     log.info("  search   : MMseqs2 (~20 min / 500k contigs)")
-    log.info(f"  schema   : V22_5D (5D — TE_richness, AbsTE_sqrt, DNA/LTR/Unclassified ratio)")
+    log.info("  schema   : V22_5D (5D — TE_richness, AbsTE_sqrt, DNA/LTR/Unclassified ratio)")
     log.info(f"  scaffold : {scaffold}  (expected: UNMASKED assembly)")
     log.info(f"  funtedb  : {funtedb}")
     log.info(f"  threads  : {threads}")

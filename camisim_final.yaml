@@ -20,7 +20,7 @@
 # History of the previous "FINAL VALIDATED" config (kept for reference):
 # Supersedes the earlier "BEST / PRIMARY run" config. Three confirmed fixes
 # applied on top of it, based on controlled mock testing
-# (/DATA_LUN/skkumara/run/mock/):
+# (mock test runs):
 #
 #   1. skani_min_af: 0.1 -> 80.0
 #      CONFIRMED UNIT BUG: skani's own --help shows --min-af default is 15
@@ -135,7 +135,7 @@ coverage_deterministic: false
 coverage_brute_force_max_n: 5000
 
 # ── Databases ────────────────────────────────────────────────────────────────
-funTEdb: "/DATA_LUN/skkumara/databases/MycoMobilome_v1.1/MycoMobilome_v1.1-clustered_80_TE_library.fasta"
+funTEdb: "/path/to/MycoMobilome_v1.1/MycoMobilome_v1.1-clustered_80_TE_library.fasta"   # set to your TE library
 # ── TE Composition (te_composition.py V33 — V22_5D schema) ───────────────────
 mmseqs_sensitivity: 5.7
 mmseqs_min_seq_id: 0.7
@@ -333,7 +333,7 @@ skani_min_af: 80.0
 # --- EukCC: false for test runs, true for the final benchmark run ---
 run_eukcc: true
 eukcc_single_per_bin: true
-eukcc_db: /DATA_LUN/skkumara/databases/eukcc2_db_ver_1.1/
+eukcc_db: "/path/to/eukcc2_db_ver_1.1/"   # set to your EukCC2 database
 eukcc_conda_env: eukcc22
 eukcc_scratch_dir: /tmp
 eukcc_merge_enabled: false
@@ -462,7 +462,7 @@ clusters_deduplicated_dir: clusters_deduplicated
 # # --- EukCC: false for test runs, true for the final benchmark run ---
 # run_eukcc: false
 # eukcc_single_per_bin: true
-# eukcc_db: /DATA_LUN/skkumara/databases/eukcc2_db_ver_1.1/
+# eukcc_db: /path/to/eukcc2_db_ver_1.1/
 # eukcc_conda_env: eukcc22
 # eukcc_scratch_dir: /tmp
 # eukcc_merge_enabled: false
@@ -486,8 +486,6 @@ clusters_deduplicated_dir: clusters_deduplicated
 # Tags: te | tnf | cov | tetnf | tecov | tnfcov | tetnfcov (= TNF+TE+COV = the original single pipeline)
 # =============================================================================
                          #       (highest completeness - 5 x contamination by EukCC), then EukCC on the result
-eukcc_executable: /DATA_LUN/skkumara/Final/Zosteria_marina/miniforge3/envs/eukcc22/bin/eukcc # EukCC executable
-                         # (used when `conda` is not on PATH; the pipeline also finds a sibling env named eukcc_conda_env itself)
 
 # Resource reporting (writes resource_report.tsv/json in the run output).
 resource_profile_enabled: true
@@ -563,7 +561,6 @@ store_rejected_bins: true                  # rejected/failed/unassessed bins kep
 
 # Runs: two INDEPENDENT runs, no pooled binning, NO automatic winner -> both exported to <outdir>/results/
 modality_runs: ["te"]
-train_ids_path: /home/skkumara/camisim/preprocessing/final/encoder_train_ids.txt
 
 # Fusion gate (v9): why it sat at ~0.333 and the fix -> README.md "Fusion gate"
 gate_lr: null                     # null = 1e-2 (global) / 1e-3 (contig_weighted); the rest of Phase 2 keeps phase2_lr

@@ -13,8 +13,8 @@ from hyphaesbin.utils.logger import get_logger
 
 log = get_logger("checkpoint")
 _MODULES = ("hyphaesbin.preprocessing.preprocessing", "hyphaesbin.coverage.coverage",
-            "hyphaesbin.composition.composition.TNF_gene.tnf_gene",
-            "hyphaesbin.composition.composition.TE_composition.te_composition",
+            "hyphaesbin.composition.tnf_gene.tnf_gene",
+            "hyphaesbin.composition.te_composition.te_composition",
             "hyphaesbin.encoder.encoder", "hyphaesbin.clustering.clustering")
 
 

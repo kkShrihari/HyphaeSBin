@@ -62,7 +62,7 @@ coverage_deterministic: false
 coverage_brute_force_max_n: 5000
 
 # TE database: inherited path; verify it exists on your server
-funTEdb: "/DATA_LUN/skkumara/databases/MycoMobilome_v1.1/MycoMobilome_v1.1-clustered_80_TE_library.fasta"
+funTEdb: "/path/to/MycoMobilome_v1.1/MycoMobilome_v1.1-clustered_80_TE_library.fasta"   # set to your TE library
 
 # TE features: MMseqs2 search (RepeatMasker mode removed in v9)
 mmseqs_sensitivity: 5.7
@@ -233,7 +233,7 @@ skani_min_af: 80.0
 # EukCC: score individual runs; preserve existing merge-off policy
 run_eukcc: true
 eukcc_single_per_bin: true
-eukcc_db: "/DATA_LUN/skkumara/databases/eukcc2_db_ver_1.1/"
+eukcc_db: "/path/to/eukcc2_db_ver_1.1/"   # set to your EukCC2 database
 eukcc_conda_env: "eukcc22"
 eukcc_scratch_dir: "/tmp"
 eukcc_merge_enabled: false
@@ -250,7 +250,6 @@ clustering_seed: 42
 clusters_non_deduplicated_dir: "clusters_non_deduplicated"
 clusters_deduplicated_dir: "clusters_deduplicated"
 
-eukcc_executable: "/DATA_LUN/skkumara/Final/Zosteria_marina/miniforge3/envs/eukcc22/bin/eukcc"
 
 # Resource reports
 resource_profile_enabled: true

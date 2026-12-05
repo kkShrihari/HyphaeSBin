@@ -74,5 +74,6 @@ PATH="$MAIN_PREFIX/bin:$PATH:$CLS_PREFIX/bin"
 for t in minimap2 samtools seqkit skani coverm barrnap nhmmer prodigal mmseqs tiara whokaryote.py; do
   if command -v "$t" >/dev/null 2>&1; then printf "  ok      %s\n" "$t"; else printf "  MISSING %s\n" "$t"; fi
 done
-"$MAIN_PREFIX/bin/python" -c "import torch, hdbscan, sklearn, Bio, yaml, faiss, psutil, hyphaesbin; print('  ok      python packages')"
+"$MAIN_PREFIX/bin/python" -c "import torch, hdbscan, sklearn, Bio, yaml, psutil, hyphaesbin; print('  ok      python packages')"
+"$MAIN_PREFIX/bin/python" -c "import faiss" 2>/dev/null && echo "  ok      faiss (optional)" || echo "  --      faiss not installed (optional, slower kNN)"
 echo "[install] done.  conda activate $MAIN_ENV && hyphaesbin --help"

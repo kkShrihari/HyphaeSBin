@@ -6,7 +6,7 @@ HyphaeSBin is a research-oriented Python pipeline for recovering candidate micro
 
 The package is designed for fragmented, mixed-community metagenomes where conventional prokaryote-focused binning workflows may not adequately recover eukaryotic sequences. Fungal genomes are an important target, but **HyphaeSBin is not a fungal-species identification tool and does not guarantee that every exported bin is fungal or a complete genome**. Its results require independent taxonomic and marker-gene validation.
 
-> **Status:** Research software; the uploaded source distribution declares version **9.6.0** in `pyproject.toml`. The bundled README records incremental development and local tests, not a comprehensive independent validation study. Review the limitations and validate outputs before making biological claims.
+> **Status:** Research software, version **9.6.0**. It has been tested on simulated (CAMISIM) and real metagenomes, but not in a comprehensive independent validation study. Review the limitations and validate outputs before making biological claims.
 
 ## Contents
 
@@ -157,7 +157,7 @@ project/
 
 ### 2. Choose and edit a supplied YAML
 
-For example, copy a supplied configuration and **replace all site-specific absolute paths** (in particular `funTEdb`, `eukcc_db`, and `eukcc_executable` if present). Review classifier thresholds, minimum contig sizes, modality choices, and optional quality steps.
+For example, copy a supplied configuration and **replace all site-specific absolute paths** (in particular `funTEdb` and `eukcc_db`). Review classifier thresholds, minimum contig sizes, modality choices, and optional quality steps.
 
 ```bash
 cp nz_soil_final.yaml config.yaml
@@ -195,7 +195,7 @@ These commands are **usage examples**, not evidence that a run succeeds with an 
 | Assembly | FASTA (`--scaffold`) | Metagenomic contigs/scaffolds with stable, unique sequence IDs; required for a new normal run |
 | Sequencing reads | FASTQ or FASTQ.gz (`--reads`) | One or multiple libraries, single- or paired-end; repeat flag per library |
 | Configuration | YAML (`--config`) | Controls preprocessing, features, model, clustering, and QC |
-| TE database | FASTA path in `funTEdb` | Used by the MMseqs2 TE-composition workflow; **not included** in the archive |
+| TE database | FASTA path in `funTEdb` | Used by the MMseqs2 TE-composition workflow; **not included** in the repository |
 | EukCC database | Installed EukCC database path | Required only when EukCC assessment is enabled |
 | Precomputed TE features | `.npy` (`--precomputed-te`) | Advanced option; must match contig order/identifiers and expected feature dimensions |
 | Precomputed TE weights | `.npy` (`--precomputed-te-weights`) | Advanced companion option for TE reliability weights |
@@ -241,7 +241,7 @@ See `hyphaesbin --help` for the installed checkout's authoritative command-line 
 | `zostera_marina_1000bp_final.yaml` | Alternative *Zostera* preset with different short-contig handling |
 | `environment.yaml` | Main Conda environment |
 
-All these presets are **starting configurations**, not portable turnkey examples; some reference `/DATA_LUN/...` or other paths specific to the original compute environment.
+All these presets are **starting configurations**. Before running, set `funTEdb` (TE library FASTA) and `eukcc_db` (EukCC2 database) — they are `/path/to/...` placeholders.
 
 ### Important settings
 
@@ -280,7 +280,7 @@ Maps supplied reads and derives per-contig coverage-related features using the c
 
 ### Phase 3 — TNF composition
 
-Computes tetranucleotide composition from gene-related/sequence regions in `hyphaesbin/composition/composition/TNF_gene/tnf_gene.py`. Quality/confidence handling depends on the available valid k-mers and configuration. Short sequences offer weaker compositional estimates.
+Computes tetranucleotide composition from gene-related/sequence regions in `hyphaesbin/composition/tnf_gene/tnf_gene.py`. Quality/confidence handling depends on the available valid k-mers and configuration. Short sequences offer weaker compositional estimates.
 
 ### Phase 4 — TE composition
 
@@ -358,7 +358,7 @@ EukCC completeness/contamination values are marker-based estimates. They are aff
 
 ## Checkpoints, resuming, and re-clustering
 
-HyphaeSBin has phase/sub-step checkpoints, with source- and input-aware fingerprints documented in the bundled change history. To **resume**, reissue the same command with the same `--outdir`:
+HyphaeSBin has phase/sub-step checkpoints, with source- and input-aware fingerprints. To **resume**, reissue the same command with the same `--outdir`:
 
 ```bash
 hyphaesbin --scaffold assembly.fasta \
@@ -431,14 +431,14 @@ Repeated stochastic training may still vary across hardware/library versions. Th
 | Expected short contigs missing | Compare `contig_filter`, `adaptive_filter_min`, encoder-training and clustering-rescue switches |
 | Stale outputs after changing config | Inspect checkpoint invalidation messages, input fingerprints, and current run folder |
 | Missing stage-quality tables | Verify `gate_enabled` and whether that stage actually executed |
-| Existing server-specific paths fail | Replace hard-coded `/DATA_LUN/...` and other original-host paths in YAML and shell scripts |
+| `funTEdb` / `eukcc_db` not found | Replace the `/path/to/...` placeholders in the preset YAML with your local paths |
 
-**Installer note:** `install.sh` checks `import faiss` in its smoke test although `pyproject.toml` declares FAISS as optional. The supplied Conda `environment.yaml` includes `faiss-cpu`, so use the recommended environment to avoid this mismatch.
 
 ## Repository layout
 
 ```text
 HyphaeSBin/
+├── LICENSE                        # MIT license
 ├── main.py                        # Backward-compatible launcher
 ├── pyproject.toml                  # Python package metadata and CLI entry point
 ├── environment.yaml               # Main Conda environment
@@ -451,9 +451,9 @@ HyphaeSBin/
     ├── pipeline.py                # Six-phase orchestration and CLI implementation
     ├── preprocessing/preprocessing.py
     ├── coverage/coverage.py
-    ├── composition/composition/
-    │   ├── TNF_gene/tnf_gene.py
-    │   └── TE_composition/te_composition.py
+    ├── composition/
+    │   ├── tnf_gene/tnf_gene.py
+    │   └── te_composition/te_composition.py
     ├── encoder/encoder.py
     ├── clustering/
     │   ├── clustering.py
@@ -475,19 +475,15 @@ HyphaeSBin/
 - **Fragmentation and coverage bias:** Coverage and TNF signatures can be weak for short, low-coverage or repeated contigs.
 - **Internal metric limitations:** High silhouette or other internal scores can coexist with biologically incorrect bins.
 - **Resource needs:** Large assemblies and multiple samples can make read mapping, similarity search and clustering computationally expensive.
-- **Configuration portability:** Included sample presets reference unavailable local server/database paths and may enable different features from those discussed in development notes.
-- **No packaged benchmarking suite:** Benchmark scripts mentioned in the old README are absent from the supplied archive.
+- **Configuration portability:** The included presets use `/path/to/...` placeholders for the TE library and EukCC database; set these before running.
+- **No packaged benchmarking suite:** Benchmark and ground-truth scripts are not part of this repository.
 
 For manuscript/thesis figures, describe separately what was **implemented**, what was **tested on simulations**, and what has been **validated experimentally or by external markers**. Avoid treating a local smoke test as peer-reviewed benchmark evidence.
 
 ## Citation and license
 
-**Citation:** No publication-specific citation or `CITATION.cff` was included in this upload. Until a definitive citation is added, cite the repository URL and the specific version/commit used:
+**Citation:** Until a publication is available, cite the repository URL and the version/commit used:
 
-> HyphaeSBin, version 9.6.0 (source distribution), https://github.com/kkShrihari/HyphaeSBin (include access date and commit where available).
+> Kumaraguruparan, S. K. HyphaeSBin, version 9.6.0. https://github.com/kkShrihari/HyphaeSBin (include access date and commit).
 
-**License:** No `LICENSE` file was included in the uploaded archive. **Do not assume the package is open-source licensed merely because it is on GitHub.** Add an explicit license before inviting external redistribution and contributions.
-
----
-
-*This README documents the inspected uploaded repository and its declared options. It does not assert that the entire package was executed end-to-end during this documentation review.*
+**License:** MIT — see [`LICENSE`](LICENSE).

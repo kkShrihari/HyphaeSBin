@@ -2,8 +2,8 @@
 hyphaesbin.multirun.reclust -- `--reclust`: re-run ONLY clustering (+ quality gate, EukCC QC, export) of a finished
 run into a NEW folder, with an updated config and/or updated clustering code. The original run is never modified.
 
-    python main.py --reclust --outdir /home/skkumara/camisim --config camisim_7.yaml          # -> camisim/reclust/run_1
-    python main.py --reclust --outdir /home/skkumara/camisim --reclust-name eps0_guard          # -> camisim/reclust/eps0_guard
+    python main.py --reclust --outdir /path/to/run_outdir --config new_clustering.yaml       # -> run_outdir/reclust/run_1
+    python main.py --reclust --outdir /path/to/run_outdir --reclust-name eps0_guard        # -> run_outdir/reclust/eps0_guard
 
 What happens
   1. <outdir>/reclust/run_N is created (N = next free number; or --reclust-name). Re-using an existing name resumes it.
