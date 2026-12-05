@@ -114,9 +114,8 @@ except ImportError:
     scipy = None
     _HAVE_SCIPY = False
 
-sys.path.insert(0, str(Path(__file__).parent.parent))
-from utils.logger import get_logger, log_step_start, log_step_done
-from utils.checkpoint import Checkpoint
+from hyphaesbin.utils.logger import get_logger, log_step_start, log_step_done
+from hyphaesbin.utils.checkpoint import Checkpoint
 
 log = get_logger("coverage")
 

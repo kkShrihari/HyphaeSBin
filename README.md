@@ -397,8 +397,6 @@ Before interpreting a bin as a recovered eukaryotic genome:
 5. **Seek independent evidence:** taxonomy, expected genome size/GC, marker genes, alignment to references, and, for simulations, sequence-verified ground truth.
 6. **Compare modalities:** a TE-only or fused clustering pattern is not proof that a recovered bin corresponds to a separate organism.
 
-The bundled README mentions `tools/build_ground_truth.py` and `tools/gt_stage_report.py`, but **those scripts are not present in the uploaded ZIP**. Do not rely on those paths unless you separately obtain/create the scripts.
-
 ## Reproducibility
 
 For every publication-quality or thesis run, retain:
@@ -449,14 +447,7 @@ HyphaeSBin/
 ├── nz_soil_final.yaml             # NZ soil co-assembly preset
 ├── zostera_marina_final.yaml      # Zostera preset
 ├── zostera_marina_1000bp_final.yaml
-├── run_nz_soil.sh                 # Original-host-specific example
-├── run_zostera_1000.sh            # Original-host-specific example
-├── run_zostera_2000.sh            # Original-host-specific example
-├── run_qc_zostera_bins.sh         # QC helper script
-├── dup_check.py                   # Standalone duplicate-check helper
-├── README_PROFILE.md              # Profiling reference
 └── hyphaesbin/
-    ├── cli.py
     ├── pipeline.py                # Six-phase orchestration and CLI implementation
     ├── preprocessing/preprocessing.py
     ├── coverage/coverage.py
@@ -474,8 +465,6 @@ HyphaeSBin/
     │   └── verify.py
     └── utils/                     # Checkpoints, env/deps, logs, provenance, profiling
 ```
-
-The uploaded ZIP also contains generated `__pycache__` and `.egg-info` content. These are build/runtime artifacts and are generally better excluded from the public source repository.
 
 ## Limitations and development status
 
