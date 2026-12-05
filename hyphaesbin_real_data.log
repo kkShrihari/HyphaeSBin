@@ -1,0 +1,752 @@
+2026-11-09 16:43:45  [INFO    ]  hyphaesbin                      ==================================================================
+2026-11-09 16:43:45  [INFO    ]  hyphaesbin                         hyphaesbin  —  Fungi-Specific Metagenome Binning Tool
+2026-11-09 16:43:45  [INFO    ]  hyphaesbin                      ==================================================================
+2026-11-09 16:43:45  [INFO    ]  hyphaesbin                      Log file  :  /home/skkumara/zostera_2000/logs/hyphaesbin_20261109_164345.log
+2026-11-09 16:43:45  [INFO    ]  hyphaesbin                      Screen    :  INFO | File: DEBUG (always full detail)
+2026-11-09 16:43:45  [INFO    ]  hyphaesbin                      Grep tips :  grep 'FLAG:' /home/skkumara/zostera_2000/logs/hyphaesbin_20261109_164345.log
+2026-11-09 16:43:45  [INFO    ]  hyphaesbin                                 grep 'ERROR'  /home/skkumara/zostera_2000/logs/hyphaesbin_20261109_164345.log
+2026-11-09 16:43:45  [INFO    ]  hyphaesbin                      
+2026-11-09 16:43:45  [INFO    ]  hyphaesbin.main                 CHECKPOINT INVENTORY (/home/skkumara/zostera_2000): 4 completed step(s) on disk
+2026-11-09 16:43:45  [INFO    ]  hyphaesbin.main                   checkpoints: 0 completed step(s)
+2026-11-09 16:43:45  [INFO    ]  hyphaesbin.main                   preprocessing/checkpoints: 4 completed step(s)
+2026-11-09 16:43:45  [INFO    ]  hyphaesbin.main                 HyphaeSBin 9.6.0  source_sha256=e150cc31eb7564bd  python=3.11.18 (/DATA_LUN/skkumara/Final/Zosteria_marina/miniforge3/envs/hyphaesbin311/bin/python)  source=/home/skkumara/HyphaeSBin/hyphaesbin
+2026-11-09 16:43:45  [INFO    ]  hyphaesbin.main                 LENGTH    tiara_min_len: 2000 (explicit in config -- kept; retention floor is 1000)
+2026-11-09 16:43:45  [INFO    ]  hyphaesbin.main                 LENGTH    whokaryote_minsize: 2000 (explicit in config -- kept; retention floor is 1000)
+2026-11-09 16:43:45  [INFO    ]  hyphaesbin.main                 LENGTH    recruit_min_len: 1000 (explicit in config -- kept; retention floor is 1000)
+2026-11-09 16:43:45  [INFO    ]  hyphaesbin.main                 LENGTH    min_contig_len: 1000 (explicit in config -- kept; retention floor is 1000)
+2026-11-09 16:43:45  [INFO    ]  hyphaesbin.main                 LENGTH    dedup_min_length: 2000 (explicit in config -- kept)
+2026-11-09 16:43:45  [INFO    ]  hyphaesbin.main                 LENGTH    cluster_min_contig_len: 2000 (explicit in config -- kept)
+2026-11-09 16:43:45  [INFO    ]  hyphaesbin.main                 LENGTH  analysis_min_length=2000  applied to 3 setting(s); min_contig_length=1000 (raw floor) unchanged
+2026-11-09 16:43:45  [INFO    ]  hyphaesbin.main                 LENGTH    overridden  adaptive_gray_ceiling: None -> 2000
+2026-11-09 16:43:45  [INFO    ]  hyphaesbin.main                 MULTI-RUN mode: tnf_include/te_include forced on so all modality combinations can share the features
+2026-11-09 16:43:45  [INFO    ]  hyphaesbin.main                 +====================================================================+
+2026-11-09 16:43:45  [INFO    ]  hyphaesbin.main                 |                hyphaesbin PIPELINE v7 (RESTRUCTURED)                |
+2026-11-09 16:43:45  [INFO    ]  hyphaesbin.main                 +====================================================================+
+2026-11-09 16:43:45  [INFO    ]  hyphaesbin.main                 
+2026-11-09 16:43:45  [INFO    ]  hyphaesbin.main                 Scaffold : /DATA_LUN/skkumara/Final/Zosteria_marina/final_assembly/scaffolds.fasta
+2026-11-09 16:43:45  [INFO    ]  hyphaesbin.main                 Reads    : 3 sample(s)
+2026-11-09 16:43:45  [INFO    ]  hyphaesbin.main                 Outdir   : /home/skkumara/zostera_2000
+2026-11-09 16:43:45  [INFO    ]  hyphaesbin.main                 Log file : /home/skkumara/zostera_2000/logs/hyphaesbin_20261109_164345.log
+2026-11-09 16:43:45  [INFO    ]  hyphaesbin.main                 THREADS [top-level requested]  requested=16  effective=16
+2026-11-09 16:43:45  [INFO    ]  hyphaesbin.main                 
+2026-11-09 16:43:45  [INFO    ]  hyphaesbin.hyphaesbin.envs      ENV  auto_install=True  classifier_env=ok  missing_tools=[]  missing_python=[]
+2026-11-09 16:43:58  [DEBUG   ]  hyphaesbin.main                 Python packages:
+2026-11-09 16:43:58  [DEBUG   ]  hyphaesbin.main                   yaml       [PyYAML] v6.0.3      OK
+2026-11-09 16:43:58  [DEBUG   ]  hyphaesbin.main                   numpy      [numpy] v2.4.6      OK
+2026-11-09 16:43:58  [DEBUG   ]  hyphaesbin.main                   pandas     [pandas] v3.1.0      OK
+2026-11-09 16:43:58  [DEBUG   ]  hyphaesbin.main                   scipy      [scipy] v1.17.1     OK
+2026-11-09 16:43:58  [DEBUG   ]  hyphaesbin.main                   sklearn    [scikit-learn] v1.9.1      OK
+2026-11-09 16:43:58  [DEBUG   ]  hyphaesbin.main                   Bio        [biopython] v1.88       OK
+2026-11-09 16:43:58  [DEBUG   ]  hyphaesbin.main                   torch      [torch] v2.6.0      OK
+2026-11-09 16:43:58  [DEBUG   ]  hyphaesbin.main                   hdbscan    [hdbscan] v0.8.44     OK
+2026-11-09 16:43:58  [DEBUG   ]  hyphaesbin.main                   faiss      [faiss-cpu] v1.14.3     OK
+2026-11-09 16:43:58  [DEBUG   ]  hyphaesbin.main                   cuml       [cuml]             missing (optional)
+2026-11-09 16:43:58  [DEBUG   ]  hyphaesbin.main                   cupy       [cupy]             missing (optional)
+2026-11-09 16:43:58  [DEBUG   ]  hyphaesbin.main                 
+2026-11-09 16:43:58  [DEBUG   ]  hyphaesbin.main                 External executables:
+2026-11-09 16:43:58  [DEBUG   ]  hyphaesbin.main                   skani          OK (skani 0.4.0)  -- REQUIRED for preprocessing step 5 (dedup); clustering's dedup/consistency-check steps log a warning and skip (bins pass through unchanged) if missing.
+2026-11-09 16:43:58  [DEBUG   ]  hyphaesbin.main                   seqkit         OK (seqkit v2.14.0)  -- REQUIRED for preprocessing step 4.
+2026-11-09 16:43:58  [DEBUG   ]  hyphaesbin.main                   minimap2       OK (2.31-r1302)  -- REQUIRED for preprocessing step 9.
+2026-11-09 16:43:58  [DEBUG   ]  hyphaesbin.main                   samtools       OK (samtools 1.24)  -- REQUIRED for preprocessing step 9.
+2026-11-09 16:43:58  [DEBUG   ]  hyphaesbin.main                   coverm         OK (coverm 0.8.0)  -- REQUIRED for preprocessing step 9.
+2026-11-09 16:43:58  [DEBUG   ]  hyphaesbin.main                   barrnap        OK (barrnap 1.10.5)  -- REQUIRED for preprocessing step 8.
+2026-11-09 16:43:58  [DEBUG   ]  hyphaesbin.main                   nhmmer         OK (# nhmmer :: search a DNA model, alignment, or sequence against a DNA database)  -- REQUIRED by barrnap (HMMER).
+2026-11-09 16:43:58  [DEBUG   ]  hyphaesbin.main                   prodigal       OK (Prodigal V2.6.3: February, 2016)  -- REQUIRED by Whokaryote.
+2026-11-09 16:43:58  [DEBUG   ]  hyphaesbin.main                   tiara          OK (usage: tiara [-h] -i input [-o output] [-m MIN_LEN])  -- REQUIRED for preprocessing step 6.
+2026-11-09 16:43:58  [DEBUG   ]  hyphaesbin.main                   whokaryote.py  OK (usage: whokaryote.py [-h] [--contigs CONTIGS] [--outdir OUTDIR] [--gff GFF])  -- REQUIRED for preprocessing step 6.
+2026-11-09 16:43:58  [DEBUG   ]  hyphaesbin.main                   mmseqs         OK (18.8cc5c)  -- REQUIRED for TE composition (phase 4).
+2026-11-09 16:43:58  [DEBUG   ]  hyphaesbin.main                   conda          OK (conda 26.5.3)  -- Needed to invoke EukCC (its own conda env) — clustering logs a warning and skips EukCC QC/merge if missing (never crashes).
+2026-11-09 16:43:58  [DEBUG   ]  hyphaesbin.main                 
+2026-11-09 16:43:58  [DEBUG   ]  hyphaesbin.main                 Compute backends:
+2026-11-09 16:43:58  [DEBUG   ]  hyphaesbin.main                   torch          : 2.6.0+cu124
+2026-11-09 16:43:58  [DEBUG   ]  hyphaesbin.main                   cuda_available : False
+2026-11-09 16:43:58  [DEBUG   ]  hyphaesbin.main                   mps_available  : False
+2026-11-09 16:43:58  [DEBUG   ]  hyphaesbin.main                   cuml_available : False
+2026-11-09 16:43:58  [DEBUG   ]  hyphaesbin.main                 
+2026-11-09 16:43:58  [DEBUG   ]  hyphaesbin.main                 All required dependencies present.
+2026-11-09 16:43:58  [INFO    ]  hyphaesbin.main                 DEVICE  requested=cpu  actual=cpu (explicitly requested)  (encoder device — describe_backend_choice() prediction, not a resolution)
+2026-11-09 16:43:58  [INFO    ]  hyphaesbin.main                 DEVICE  requested=cpu  actual=cpu (explicitly requested)  (clustering backend — prediction, not a resolution)
+2026-11-09 16:43:58  [INFO    ]  hyphaesbin.main                 
+2026-11-09 16:43:58  [INFO    ]  hyphaesbin.main                 
+2026-11-09 16:43:58  [INFO    ]  hyphaesbin.main                 CHECKPT [phase1_preprocessing]  RECOMPUTED
+2026-11-09 16:43:58  [INFO    ]  hyphaesbin.main                 
+2026-11-09 16:43:58  [INFO    ]  hyphaesbin.main                 ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+2026-11-09 16:43:58  [INFO    ]  hyphaesbin.main                   STEP 1 / 6   PREPROCESSING
+2026-11-09 16:43:58  [INFO    ]  hyphaesbin.main                 ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+2026-11-09 16:43:58  [INFO    ]  hyphaesbin.main                 Samples table: /home/skkumara/zostera_2000/samples.tsv
+2026-11-09 16:43:59  [INFO    ]  hyphaesbin.hyphaesbin.preprocessing  
+2026-11-09 16:43:59  [INFO    ]  hyphaesbin.hyphaesbin.preprocessing  ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+2026-11-09 16:43:59  [INFO    ]  hyphaesbin.hyphaesbin.preprocessing    STEP 1 / 13   VALIDATE INPUTS
+2026-11-09 16:43:59  [INFO    ]  hyphaesbin.hyphaesbin.preprocessing  ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+2026-11-09 16:46:39  [INFO    ]  hyphaesbin.hyphaesbin.preprocessing    barrnap kingdom: auto -> 'fun' (supported: ['bac', 'arc', 'fun'])
+2026-11-09 16:46:39  [INFO    ]  hyphaesbin.hyphaesbin.preprocessing    ✅ STEP 1 DONE  :  Validate inputs  [2.7min]
+2026-11-09 16:46:39  [INFO    ]  hyphaesbin.hyphaesbin.preprocessing  
+2026-11-09 16:46:40  [INFO    ]  hyphaesbin.hyphaesbin.preprocessing    ⏭️  SKIP  [step2_merge]  (fingerprint matched, outputs verified)
+2026-11-09 16:46:40  [INFO    ]  hyphaesbin.hyphaesbin.preprocessing    ⏭️  SKIP  [step3_stats]  (fingerprint matched, outputs verified)
+2026-11-09 16:46:40  [INFO    ]  hyphaesbin.hyphaesbin.preprocessing    ⏭️  SKIP  [step4_length_prefilter]  (fingerprint matched, outputs verified)
+2026-11-09 16:46:40  [INFO    ]  hyphaesbin.hyphaesbin.preprocessing    ⏭️  SKIP  [step5_dedup]  (fingerprint matched, outputs verified)
+2026-11-09 16:46:41  [INFO    ]  hyphaesbin.hyphaesbin.preprocessing  
+2026-11-09 16:46:41  [INFO    ]  hyphaesbin.hyphaesbin.preprocessing  ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+2026-11-09 16:46:41  [INFO    ]  hyphaesbin.hyphaesbin.preprocessing    STEP 6 / 13   CLASSIFICATION (TIARA + WHOKARYOTE)
+2026-11-09 16:46:41  [INFO    ]  hyphaesbin.hyphaesbin.preprocessing  ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+2026-11-09 16:46:41  [INFO    ]  hyphaesbin.hyphaesbin.preprocessing  Running: tiara -i /home/skkumara/zostera_2000/preprocessing/05_dedup/deduplicated.fasta -o /home/skkumara/zostera_2000/preprocess...
+2026-11-09 17:00:56  [INFO    ]  hyphaesbin.hyphaesbin.preprocessing  Tiara classified 367,846 contigs
+2026-11-09 17:01:11  [INFO    ]  hyphaesbin.hyphaesbin.preprocessing    Whokaryote: 367,846 contig(s) >= 2000 bp -> 246 slice(s) of ~1,495 contigs, 16 parallel stock run(s), Tiara output reused (no second Tiara run)
+2026-11-09 21:03:41  [INFO    ]  hyphaesbin.hyphaesbin.preprocessing    Whokaryote: 24/246 slices finished (14564s)
+2026-11-09 21:05:18  [INFO    ]  hyphaesbin.hyphaesbin.preprocessing    Whokaryote: 48/246 slices finished (14662s)
+2026-11-09 21:07:53  [INFO    ]  hyphaesbin.hyphaesbin.preprocessing    Whokaryote: 72/246 slices finished (14817s)
+2026-11-09 21:09:33  [INFO    ]  hyphaesbin.hyphaesbin.preprocessing    Whokaryote: 96/246 slices finished (14917s)
+2026-11-09 21:11:56  [INFO    ]  hyphaesbin.hyphaesbin.preprocessing    Whokaryote: 120/246 slices finished (15060s)
+2026-11-09 21:13:45  [INFO    ]  hyphaesbin.hyphaesbin.preprocessing    Whokaryote: 144/246 slices finished (15169s)
+2026-11-09 21:16:10  [INFO    ]  hyphaesbin.hyphaesbin.preprocessing    Whokaryote: 168/246 slices finished (15314s)
+2026-11-09 21:17:49  [INFO    ]  hyphaesbin.hyphaesbin.preprocessing    Whokaryote: 192/246 slices finished (15413s)
+2026-11-09 21:20:15  [INFO    ]  hyphaesbin.hyphaesbin.preprocessing    Whokaryote: 216/246 slices finished (15558s)
+2026-11-09 21:22:00  [INFO    ]  hyphaesbin.hyphaesbin.preprocessing    Whokaryote: 240/246 slices finished (15664s)
+2026-11-09 21:22:52  [INFO    ]  hyphaesbin.hyphaesbin.preprocessing    Whokaryote: 246/246 slices finished (15715s)
+2026-11-09 21:22:54  [INFO    ]  hyphaesbin.hyphaesbin.preprocessing    Whokaryote: classified 345,894 of 367,846 contigs in 15718s
+2026-11-09 21:22:55  [INFO    ]  hyphaesbin.hyphaesbin.preprocessing  Whokaryote status: ok — classified 345,894 contigs (contigs <2 genes or below --minsize are absent from its output and default to Tiara-only / Unknown below)
+2026-11-09 21:23:16  [INFO    ]  hyphaesbin.hyphaesbin.preprocessing  Classification summary: {'Unknown': 605432, 'Bacterial': 272197, 'Eukaryotic': 88924, 'Archaeal': 2969, 'Plastid': 1371, 'Prokaryotic_Unclassified': 1143, 'Mitochondrial': 1061} | conflicts: 11,043 | whokaryote_status: ok
+2026-11-09 21:23:19  [DEBUG   ]  hyphaesbin.checkpoint           Checkpoint saved: /home/skkumara/zostera_2000/preprocessing/checkpoints/step6_classification.done
+2026-11-09 21:23:19  [INFO    ]  hyphaesbin.hyphaesbin.preprocessing    ✅ STEP 6 DONE  :  Classification (Tiara + Whokaryote)  [4.61hrs]
+2026-11-09 21:23:19  [INFO    ]  hyphaesbin.hyphaesbin.preprocessing  
+2026-11-09 21:23:20  [INFO    ]  hyphaesbin.hyphaesbin.preprocessing  
+2026-11-09 21:23:20  [INFO    ]  hyphaesbin.hyphaesbin.preprocessing  ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+2026-11-09 21:23:20  [INFO    ]  hyphaesbin.hyphaesbin.preprocessing    STEP 7 / 13   DOMAIN-BASED REMOVAL
+2026-11-09 21:23:20  [INFO    ]  hyphaesbin.hyphaesbin.preprocessing  ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+2026-11-09 21:23:20  [INFO    ]  hyphaesbin.hyphaesbin.preprocessing    Domain-removal policy: {'remove_prokaryotes': True, 'prok_mode': 'any', 'prok_min_len': 0, 'remove_mito': False, 'remove_plastid': False, 'remove_unknown': False, 'remove_organelles': False}
+2026-11-09 21:24:21  [INFO    ]  hyphaesbin.hyphaesbin.preprocessing    Bacterial: 272,197 removed → removed_bacterial_ids.txt
+2026-11-09 21:24:21  [INFO    ]  hyphaesbin.hyphaesbin.preprocessing    Prokaryotic_Unclassified: 1,143 removed → removed_prokaryotic_unclassified_ids.txt
+2026-11-09 21:24:21  [INFO    ]  hyphaesbin.hyphaesbin.preprocessing    Archaeal: 2,969 removed → removed_archaeal_ids.txt
+2026-11-09 21:24:22  [INFO    ]  hyphaesbin.hyphaesbin.preprocessing    prokaryote/organelle calls KEPT (see retained_domain_calls.tsv): {'unknown_no_classifier_call_kept': 605432, 'plastid_flagged_not_removed': 1371, 'mitochondrial_flagged_not_removed': 1061}
+2026-11-09 21:24:22  [DEBUG   ]  hyphaesbin.checkpoint           Checkpoint saved: /home/skkumara/zostera_2000/preprocessing/checkpoints/step7_domain_removal.done
+2026-11-09 21:24:22  [INFO    ]  hyphaesbin.hyphaesbin.preprocessing    ✅ STEP 7 DONE  :  Domain-based removal  [1.0min]
+2026-11-09 21:24:22  [INFO    ]  hyphaesbin.hyphaesbin.preprocessing  
+2026-11-09 21:24:22  [INFO    ]  hyphaesbin.hyphaesbin.preprocessing  
+2026-11-09 21:24:22  [INFO    ]  hyphaesbin.hyphaesbin.preprocessing  ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+2026-11-09 21:24:22  [INFO    ]  hyphaesbin.hyphaesbin.preprocessing    STEP 8 / 13   RDNA MASKING (BARRNAP)
+2026-11-09 21:24:22  [INFO    ]  hyphaesbin.hyphaesbin.preprocessing  ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+2026-11-09 21:24:22  [INFO    ]  hyphaesbin.hyphaesbin.preprocessing    barrnap kingdom: auto -> 'fun' (supported: ['bac', 'arc', 'fun'])
+2026-11-09 21:30:50  [DEBUG   ]  hyphaesbin.checkpoint           Checkpoint saved: /home/skkumara/zostera_2000/preprocessing/checkpoints/step8_rdna_masking.done
+2026-11-09 21:30:50  [INFO    ]  hyphaesbin.hyphaesbin.preprocessing    ✅ STEP 8 DONE  :  rDNA masking (barrnap)  [6.5min]
+2026-11-09 21:30:50  [INFO    ]  hyphaesbin.hyphaesbin.preprocessing  
+2026-11-09 21:30:50  [INFO    ]  hyphaesbin.hyphaesbin.preprocessing  
+2026-11-09 21:30:50  [INFO    ]  hyphaesbin.hyphaesbin.preprocessing  ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+2026-11-09 21:30:50  [INFO    ]  hyphaesbin.hyphaesbin.preprocessing    STEP 9 / 13   SINGLE MAPPING PASS
+2026-11-09 21:30:50  [INFO    ]  hyphaesbin.hyphaesbin.preprocessing  ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+2026-11-09 21:30:50  [INFO    ]  hyphaesbin.hyphaesbin.preprocessing    Mapping 3 sample(s): 3 concurrent slot(s), threads per slot [6, 5, 5] (budget 16; each slot = minimap2 + samtools sort sharing its threads)
+2026-11-09 21:30:50  [INFO    ]  hyphaesbin.hyphaesbin.preprocessing  Running: bash -o pipefail -c 'minimap2 -ax sr -t 4 /home/skkumara/zostera_2000/preprocessing/08_rdna/unmasked.fasta /DATA_LUN/skk...
+2026-11-09 21:30:50  [INFO    ]  hyphaesbin.hyphaesbin.preprocessing  Running: bash -o pipefail -c 'minimap2 -ax sr -t 4 /home/skkumara/zostera_2000/preprocessing/08_rdna/unmasked.fasta /DATA_LUN/skk...
+2026-11-09 21:30:50  [INFO    ]  hyphaesbin.hyphaesbin.preprocessing  Running: bash -o pipefail -c 'minimap2 -ax sr -t 5 /home/skkumara/zostera_2000/preprocessing/08_rdna/unmasked.fasta /DATA_LUN/skk...
+2026-11-09 22:19:44  [INFO    ]  hyphaesbin.hyphaesbin.preprocessing  Running: coverm contig -b /home/skkumara/zostera_2000/preprocessing/09_mapping/SRR29999183.bam -b /home/skkumara/zostera_2000/pre...
+2026-11-09 22:21:07  [DEBUG   ]  hyphaesbin.checkpoint           Checkpoint saved: /home/skkumara/zostera_2000/preprocessing/checkpoints/step9_mapping.done
+2026-11-09 22:21:07  [INFO    ]  hyphaesbin.hyphaesbin.preprocessing    ✅ STEP 9 DONE  :  Single mapping pass  [50.3min]
+2026-11-09 22:21:07  [INFO    ]  hyphaesbin.hyphaesbin.preprocessing  
+2026-11-09 22:21:07  [INFO    ]  hyphaesbin.hyphaesbin.preprocessing  
+2026-11-09 22:21:07  [INFO    ]  hyphaesbin.hyphaesbin.preprocessing  ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+2026-11-09 22:21:07  [INFO    ]  hyphaesbin.hyphaesbin.preprocessing    STEP 10 / 13   ADAPTIVE FILTER (SHORT CONTIGS)
+2026-11-09 22:21:07  [INFO    ]  hyphaesbin.hyphaesbin.preprocessing  ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+2026-11-09 22:21:26  [INFO    ]  hyphaesbin.hyphaesbin.preprocessing    >= 2000bp (main set, not adaptive-filtered): 91,537
+2026-11-09 22:21:26  [INFO    ]  hyphaesbin.hyphaesbin.preprocessing    1000-1999bp short contigs set aside:   605,251
+2026-11-09 22:21:26  [INFO    ]  hyphaesbin.hyphaesbin.preprocessing      survived adaptive filter:  470,068  -> NOT used (both short-contig options off)
+2026-11-09 22:21:26  [INFO    ]  hyphaesbin.hyphaesbin.preprocessing      removed (coverage/breadth): 135,183
+2026-11-09 22:21:26  [DEBUG   ]  hyphaesbin.checkpoint           Checkpoint saved: /home/skkumara/zostera_2000/preprocessing/checkpoints/step10_adaptive_filter.done
+2026-11-09 22:21:26  [INFO    ]  hyphaesbin.hyphaesbin.preprocessing    ✅ STEP 10 DONE  :  Adaptive filter (short contigs)  [18.8s]
+2026-11-09 22:21:26  [INFO    ]  hyphaesbin.hyphaesbin.preprocessing  
+2026-11-09 22:21:26  [INFO    ]  hyphaesbin.hyphaesbin.preprocessing  
+2026-11-09 22:21:26  [INFO    ]  hyphaesbin.hyphaesbin.preprocessing  ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+2026-11-09 22:21:26  [INFO    ]  hyphaesbin.hyphaesbin.preprocessing    STEP 11 / 13   MULTI-SIGNAL CONTIG SCORING
+2026-11-09 22:21:26  [INFO    ]  hyphaesbin.hyphaesbin.preprocessing  ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+2026-11-09 22:21:38  [INFO    ]  hyphaesbin.hyphaesbin.preprocessing    TNF QC signal: ON, using this file's local fallback _compute_tnf_vector
+2026-11-09 22:21:51  [INFO    ]  hyphaesbin.hyphaesbin.preprocessing  Scoring summary: {'retain': 87080, 'retain_with_warning': 2394, 'uncertain': 2063}
+2026-11-09 22:21:51  [DEBUG   ]  hyphaesbin.checkpoint           Checkpoint saved: /home/skkumara/zostera_2000/preprocessing/checkpoints/step11_scoring.done
+2026-11-09 22:21:51  [INFO    ]  hyphaesbin.hyphaesbin.preprocessing    ✅ STEP 11 DONE  :  Multi-signal contig scoring  [25.2s]
+2026-11-09 22:21:51  [INFO    ]  hyphaesbin.hyphaesbin.preprocessing  
+2026-11-09 22:21:51  [INFO    ]  hyphaesbin.hyphaesbin.preprocessing  
+2026-11-09 22:21:51  [INFO    ]  hyphaesbin.hyphaesbin.preprocessing  ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+2026-11-09 22:21:51  [INFO    ]  hyphaesbin.hyphaesbin.preprocessing    STEP 12 / 13   SUBSET COVERAGE TABLE
+2026-11-09 22:21:51  [INFO    ]  hyphaesbin.hyphaesbin.preprocessing  ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+2026-11-09 22:21:54  [INFO    ]  hyphaesbin.hyphaesbin.preprocessing    Renamed depth columns to sample names: {'SRR29999183 Mean': 'SRR29999183', 'SRR29999184 Mean': 'SRR29999184', 'SRR29999185 Mean': 'SRR29999185'}
+2026-11-09 22:21:54  [DEBUG   ]  hyphaesbin.checkpoint           Checkpoint saved: /home/skkumara/zostera_2000/preprocessing/checkpoints/step12_subset_coverage.done
+2026-11-09 22:21:54  [INFO    ]  hyphaesbin.hyphaesbin.preprocessing    ✅ STEP 12 DONE  :  Subset coverage table  [3.1s]
+2026-11-09 22:21:54  [INFO    ]  hyphaesbin.hyphaesbin.preprocessing  
+2026-11-09 22:21:55  [INFO    ]  hyphaesbin.hyphaesbin.preprocessing  Keeping 3 mapping BAM(s) (keep_bams=true, 43.98 GB) in /home/skkumara/zostera_2000/preprocessing/09_mapping
+2026-11-09 22:21:55  [INFO    ]  hyphaesbin.hyphaesbin.preprocessing  
+2026-11-09 22:21:55  [INFO    ]  hyphaesbin.hyphaesbin.preprocessing  ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+2026-11-09 22:21:55  [INFO    ]  hyphaesbin.hyphaesbin.preprocessing    STEP 13 / 13   QC REPORTS
+2026-11-09 22:21:55  [INFO    ]  hyphaesbin.hyphaesbin.preprocessing  ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+2026-11-09 22:35:28  [INFO    ]  hyphaesbin.hyphaesbin.preprocessing  
+2026-11-09 22:35:28  [INFO    ]  hyphaesbin.hyphaesbin.preprocessing  ════════════════════════════════════════════════════════════
+2026-11-09 22:35:28  [INFO    ]  hyphaesbin.hyphaesbin.preprocessing    12,613,446 initial → 91,537 final (0.7% retained)
+2026-11-09 22:35:28  [INFO    ]  hyphaesbin.hyphaesbin.preprocessing  ════════════════════════════════════════════════════════════
+2026-11-09 22:35:28  [DEBUG   ]  hyphaesbin.checkpoint           Checkpoint saved: /home/skkumara/zostera_2000/preprocessing/checkpoints/step13_qc_reports.done
+2026-11-09 22:35:28  [INFO    ]  hyphaesbin.hyphaesbin.preprocessing    ✅ STEP 13 DONE  :  QC reports  [13.6min]
+2026-11-09 22:35:28  [INFO    ]  hyphaesbin.hyphaesbin.preprocessing  
+2026-11-09 22:35:29  [DEBUG   ]  hyphaesbin.checkpoint           Checkpoint saved: /home/skkumara/zostera_2000/checkpoints/phase1_preprocessing.done
+2026-11-09 22:35:29  [INFO    ]  hyphaesbin.main                   ✅ STEP 1 DONE  :  PREPROCESSING  [5.86hrs]
+2026-11-09 22:35:29  [INFO    ]  hyphaesbin.main                 
+2026-11-09 22:35:29  [INFO    ]  hyphaesbin.main                 OUTPUT  final_clean (rRNA-masked) = /home/skkumara/zostera_2000/preprocessing/final/final_clean.fasta
+2026-11-09 22:35:29  [INFO    ]  hyphaesbin.main                 OUTPUT  final_clean_unmasked = /home/skkumara/zostera_2000/preprocessing/final/final_clean_unmasked.fasta
+2026-11-09 22:35:29  [INFO    ]  hyphaesbin.main                 OUTPUT  coverage_table = /home/skkumara/zostera_2000/preprocessing/final/coverage_table.tsv
+2026-11-09 22:35:29  [INFO    ]  hyphaesbin.main                 ENCODER training ids: /home/skkumara/zostera_2000/preprocessing/final/encoder_train_ids.txt  | short contigs: encoder_training=False clustering_rescue=False
+2026-11-09 22:35:31  [INFO    ]  hyphaesbin.main                 Contig classification: 973,097 labels from /home/skkumara/zostera_2000/preprocessing/final/contig_classification.tsv (fp=3d397bd7c018165f) -> passed to clustering
+2026-11-09 22:35:31  [INFO    ]  hyphaesbin.main                 CHECKPT [phase2_coverage]  RECOMPUTED
+2026-11-09 22:35:31  [INFO    ]  hyphaesbin.main                 
+2026-11-09 22:35:31  [INFO    ]  hyphaesbin.main                 ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+2026-11-09 22:35:31  [INFO    ]  hyphaesbin.main                   STEP 2 / 6   COVERAGE FEATURES
+2026-11-09 22:35:31  [INFO    ]  hyphaesbin.main                 ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+2026-11-09 22:35:31  [INFO    ]  hyphaesbin.main                 THREADS [coverage]  requested=16  effective=16
+2026-11-09 22:35:31  [INFO    ]  hyphaesbin.coverage             
+2026-11-09 22:35:31  [INFO    ]  hyphaesbin.coverage             ╔════════════════════════════════════════════════════════════════════╗
+2026-11-09 22:35:31  [INFO    ]  hyphaesbin.coverage             ║        HYPHAES COVERAGE MODULE — v9 (N+4D, self-describing)       ║
+2026-11-09 22:35:31  [INFO    ]  hyphaesbin.coverage             ║    cap→median-scale→log1p | k-NN (FAISS/scipy/bruteforce)         ║
+2026-11-09 22:35:31  [INFO    ]  hyphaesbin.coverage             ╚════════════════════════════════════════════════════════════════════╝
+2026-11-09 22:35:31  [INFO    ]  hyphaesbin.coverage             
+2026-11-09 22:35:31  [INFO    ]  hyphaesbin.coverage             Loading coverage matrix...
+2026-11-09 22:35:31  [INFO    ]  hyphaesbin.coverage               Contigs (raw rows) : 91,537
+2026-11-09 22:35:31  [INFO    ]  hyphaesbin.coverage               Samples            : 3
+2026-11-09 22:35:31  [INFO    ]  hyphaesbin.coverage               Columns            : ['SRR29999183', 'SRR29999184', 'SRR29999185']
+2026-11-09 22:35:33  [INFO    ]  hyphaesbin.coverage               Authoritative order: assembly_fasta (91,537 contigs)
+2026-11-09 22:35:33  [INFO    ]  hyphaesbin.coverage               Saved full contig_ids.txt: 91,537 contigs (authoritative order)
+2026-11-09 22:35:33  [INFO    ]  hyphaesbin.coverage               Output   : 7D  [valid_mask | n_samples_present | mean_dist | std_dist | cov_1..3]
+2026-11-09 22:35:33  [INFO    ]  hyphaesbin.coverage             
+2026-11-09 22:35:33  [INFO    ]  hyphaesbin.coverage             ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+2026-11-09 22:35:33  [INFO    ]  hyphaesbin.coverage               STEP 2 / 8   PREVALENCE FILTER
+2026-11-09 22:35:33  [INFO    ]  hyphaesbin.coverage             ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+2026-11-09 22:35:33  [INFO    ]  hyphaesbin.coverage               Before : 91,537
+2026-11-09 22:35:33  [INFO    ]  hyphaesbin.coverage               After  : 91,537
+2026-11-09 22:35:33  [INFO    ]  hyphaesbin.coverage               Removed: 0 (0.0% all-zero)
+2026-11-09 22:35:33  [DEBUG   ]  hyphaesbin.checkpoint           Checkpoint saved: /home/skkumara/zostera_2000/coverage/checkpoints/step2_prevalence.done
+2026-11-09 22:35:33  [INFO    ]  hyphaesbin.coverage               ✅ STEP 2 DONE  :  Prevalence Filter  [0.0s]
+2026-11-09 22:35:33  [INFO    ]  hyphaesbin.coverage             
+2026-11-09 22:35:33  [INFO    ]  hyphaesbin.coverage             
+2026-11-09 22:35:33  [INFO    ]  hyphaesbin.coverage             ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+2026-11-09 22:35:33  [INFO    ]  hyphaesbin.coverage               STEP 3 / 8   OUTLIER CAP (P99.5) + MEDIAN-POSITIVE SCALE + LOG(X+1)
+2026-11-09 22:35:33  [INFO    ]  hyphaesbin.coverage             ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+2026-11-09 22:35:33  [INFO    ]  hyphaesbin.coverage               Sample 1: capped 456 outlier(s) at 39.77x (p99.5) — this can also cap genuinely high-abundance biology (high-copy genomes, repeats, organellar sequence). Raw, uncapped values are preserved separately (raw_coverage.npy) for auditing.
+2026-11-09 22:35:33  [INFO    ]  hyphaesbin.coverage               Sample 2: capped 454 outlier(s) at 101.21x (p99.5) — this can also cap genuinely high-abundance biology (high-copy genomes, repeats, organellar sequence). Raw, uncapped values are preserved separately (raw_coverage.npy) for auditing.
+2026-11-09 22:35:33  [INFO    ]  hyphaesbin.coverage               Sample 3: capped 455 outlier(s) at 39.52x (p99.5) — this can also cap genuinely high-abundance biology (high-copy genomes, repeats, organellar sequence). Raw, uncapped values are preserved separately (raw_coverage.npy) for auditing.
+2026-11-09 22:35:33  [INFO    ]  hyphaesbin.coverage               After cap : [0.00, 101.21]
+2026-11-09 22:35:33  [INFO    ]  hyphaesbin.coverage               Per-sample scale (median positive, post-cap): [2.399, 5.228, 1.468]
+2026-11-09 22:35:33  [INFO    ]  hyphaesbin.coverage               After scale : [0.0000, 26.9152]
+2026-11-09 22:35:33  [INFO    ]  hyphaesbin.coverage               After log1p : [0.0000, 3.3292]  std=0.5278
+2026-11-09 22:35:33  [DEBUG   ]  hyphaesbin.checkpoint           Checkpoint saved: /home/skkumara/zostera_2000/coverage/checkpoints/step3_normalize.done
+2026-11-09 22:35:33  [INFO    ]  hyphaesbin.coverage               ✅ STEP 3 DONE  :  Normalization  [0.0s]
+2026-11-09 22:35:33  [INFO    ]  hyphaesbin.coverage             
+2026-11-09 22:35:33  [INFO    ]  hyphaesbin.coverage             
+2026-11-09 22:35:33  [INFO    ]  hyphaesbin.coverage             ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+2026-11-09 22:35:33  [INFO    ]  hyphaesbin.coverage               STEP 4 / 8   K-NN [FAISS] (K_REQUESTED=200, K_EFFECTIVE=200, D=3, N=91,537)
+2026-11-09 22:35:33  [INFO    ]  hyphaesbin.coverage             ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+2026-11-09 22:35:33  [INFO    ]  hyphaesbin.coverage               Building HNSW index...
+2026-11-09 22:35:33  [INFO    ]  hyphaesbin.coverage               Searching 200 neighbor(s)...
+2026-11-09 22:35:34  [INFO    ]  hyphaesbin.coverage               Clipping 13,058 garbage distance(s) at 5.7663
+2026-11-09 22:35:34  [INFO    ]  hyphaesbin.coverage               L2 range: [0.0000, 5.7663]  mean=0.0849
+2026-11-09 22:35:34  [DEBUG   ]  hyphaesbin.checkpoint           Checkpoint saved: /home/skkumara/zostera_2000/coverage/checkpoints/step4_neighbors.done
+2026-11-09 22:35:34  [INFO    ]  hyphaesbin.coverage               ✅ STEP 4 DONE  :  k-NN [faiss]  [1.2s]
+2026-11-09 22:35:34  [INFO    ]  hyphaesbin.coverage             
+2026-11-09 22:35:34  [INFO    ]  hyphaesbin.coverage             
+2026-11-09 22:35:34  [INFO    ]  hyphaesbin.coverage             ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+2026-11-09 22:35:34  [INFO    ]  hyphaesbin.coverage               STEP 5 / 8   DISTANCE FEATURES [MEAN_DIST, STD_DIST]
+2026-11-09 22:35:34  [INFO    ]  hyphaesbin.coverage             ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+2026-11-09 22:35:35  [INFO    ]  hyphaesbin.coverage               mean_dist: [0.0218, 1.8138]  std=0.1127
+2026-11-09 22:35:35  [INFO    ]  hyphaesbin.coverage               std_dist : [0.0051, 2.5436]  std=0.1331
+2026-11-09 22:35:35  [DEBUG   ]  hyphaesbin.checkpoint           Checkpoint saved: /home/skkumara/zostera_2000/coverage/checkpoints/step5_distance.done
+2026-11-09 22:35:35  [INFO    ]  hyphaesbin.coverage               ✅ STEP 5 DONE  :  Distance Features  [0.3s]
+2026-11-09 22:35:35  [INFO    ]  hyphaesbin.coverage             
+2026-11-09 22:35:35  [INFO    ]  hyphaesbin.coverage             
+2026-11-09 22:35:35  [INFO    ]  hyphaesbin.coverage             ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+2026-11-09 22:35:35  [INFO    ]  hyphaesbin.coverage               STEP 6 / 8   CONCATENATE COVERAGE FEATURES
+2026-11-09 22:35:35  [INFO    ]  hyphaesbin.coverage             ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+2026-11-09 22:35:35  [INFO    ]  hyphaesbin.coverage               Coverage : (91537, 3)
+2026-11-09 22:35:35  [INFO    ]  hyphaesbin.coverage               Distance : (91537, 2)
+2026-11-09 22:35:35  [INFO    ]  hyphaesbin.coverage               OUTPUT   : (91537, 7)
+2026-11-09 22:35:35  [INFO    ]  hyphaesbin.coverage               Layout   : [valid_mask | n_samples_present | mean_dist | std_dist | cov_1..cov_3]  →  7D
+2026-11-09 22:35:35  [DEBUG   ]  hyphaesbin.checkpoint           Checkpoint saved: /home/skkumara/zostera_2000/coverage/checkpoints/step6_concatenate.done
+2026-11-09 22:35:35  [INFO    ]  hyphaesbin.coverage               ✅ STEP 6 DONE  :  Concatenate  [0.0s]
+2026-11-09 22:35:35  [INFO    ]  hyphaesbin.coverage             
+2026-11-09 22:35:35  [INFO    ]  hyphaesbin.coverage             
+2026-11-09 22:35:35  [INFO    ]  hyphaesbin.coverage             ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+2026-11-09 22:35:35  [INFO    ]  hyphaesbin.coverage               STEP 7 / 8   RE-ALIGN TO FULL CONTIG LIST
+2026-11-09 22:35:35  [INFO    ]  hyphaesbin.coverage             ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+2026-11-09 22:35:35  [INFO    ]  hyphaesbin.coverage               Every contig has real computed features — no placeholders needed
+2026-11-09 22:35:35  [INFO    ]  hyphaesbin.coverage               Output shape   : (91537, 7)
+2026-11-09 22:35:35  [INFO    ]  hyphaesbin.coverage               Placeholder rows (valid_mask=0): 0 / 91,537
+2026-11-09 22:35:35  [DEBUG   ]  hyphaesbin.checkpoint           Checkpoint saved: /home/skkumara/zostera_2000/coverage/checkpoints/step7_realign.done
+2026-11-09 22:35:35  [INFO    ]  hyphaesbin.coverage               ✅ STEP 7 DONE  :  Re-align  [0.0s]
+2026-11-09 22:35:35  [INFO    ]  hyphaesbin.coverage             
+2026-11-09 22:35:35  [INFO    ]  hyphaesbin.coverage             
+2026-11-09 22:35:35  [INFO    ]  hyphaesbin.coverage             ======================================================================
+2026-11-09 22:35:35  [INFO    ]  hyphaesbin.coverage             COVERAGE FEATURES COMPLETE (v9)
+2026-11-09 22:35:35  [INFO    ]  hyphaesbin.coverage               Time       : 0.1 min
+2026-11-09 22:35:35  [INFO    ]  hyphaesbin.coverage               Contigs    : 91,537 (full) / 91,537 (valid)
+2026-11-09 22:35:35  [INFO    ]  hyphaesbin.coverage               Shape      : (91537, 7)
+2026-11-09 22:35:35  [INFO    ]  hyphaesbin.coverage               Dims       : 7D  (4 metadata + 3 coverage)
+2026-11-09 22:35:35  [INFO    ]  hyphaesbin.coverage               Backend    : faiss
+2026-11-09 22:35:35  [INFO    ]  hyphaesbin.coverage               Output     : /home/skkumara/zostera_2000/coverage/coverage_features.npy
+2026-11-09 22:35:35  [INFO    ]  hyphaesbin.coverage               Manifest   : /home/skkumara/zostera_2000/coverage/manifest.json
+2026-11-09 22:35:35  [INFO    ]  hyphaesbin.coverage             ======================================================================
+2026-11-09 22:35:35  [INFO    ]  hyphaesbin.coverage             
+2026-11-09 22:35:35  [DEBUG   ]  hyphaesbin.checkpoint           Checkpoint saved: /home/skkumara/zostera_2000/checkpoints/phase2_coverage.done
+2026-11-09 22:35:35  [INFO    ]  hyphaesbin.main                   ✅ STEP 2 DONE  :  COVERAGE FEATURES  [3.5s]
+2026-11-09 22:35:35  [INFO    ]  hyphaesbin.main                 
+2026-11-09 22:35:35  [INFO    ]  hyphaesbin.main                 CONTIGS  total=91,537
+2026-11-09 22:35:35  [INFO    ]  hyphaesbin.main                 OUTPUT  coverage_features = /home/skkumara/zostera_2000/coverage/coverage_features.npy
+2026-11-09 22:35:35  [INFO    ]  hyphaesbin.main                 CHECKPT [phase3_tnf]  RECOMPUTED
+2026-11-09 22:35:35  [INFO    ]  hyphaesbin.main                 
+2026-11-09 22:35:35  [INFO    ]  hyphaesbin.main                 ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+2026-11-09 22:35:35  [INFO    ]  hyphaesbin.main                   STEP 3 / 6   TNF COMPOSITION (WHOLE-CONTIG K4 FREQUENCY)
+2026-11-09 22:35:35  [INFO    ]  hyphaesbin.main                 ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+2026-11-09 22:35:35  [INFO    ]  hyphaesbin.tnf_gene             
+2026-11-09 22:35:35  [INFO    ]  hyphaesbin.tnf_gene             ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+2026-11-09 22:35:35  [INFO    ]  hyphaesbin.tnf_gene               STEP 1 / 1   WHOLE-CONTIG K4 FREQUENCY TNF (VECTORIZED, STREAMING)
+2026-11-09 22:35:35  [INFO    ]  hyphaesbin.tnf_gene             ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+2026-11-09 22:36:00  [INFO    ]  hyphaesbin.tnf_gene             Contigs total          : 91,537
+2026-11-09 22:36:00  [INFO    ]  hyphaesbin.tnf_gene               usable (weight > 0)  : 91,537
+2026-11-09 22:36:00  [INFO    ]  hyphaesbin.tnf_gene               too short (<1000bp) : 0
+2026-11-09 22:36:00  [INFO    ]  hyphaesbin.tnf_gene               zero valid k-mers    : 0
+2026-11-09 22:36:00  [INFO    ]  hyphaesbin.tnf_gene               weight_mode          : confidence
+2026-11-09 22:36:00  [INFO    ]  hyphaesbin.tnf_gene               weight range         : [0.078, 1.000]  mean=0.688
+2026-11-09 22:36:00  [DEBUG   ]  hyphaesbin.checkpoint           Checkpoint saved: /home/skkumara/zostera_2000/tnf_gene/checkpoints/tnf_wholecontig_v2_streaming.done
+2026-11-09 22:36:00  [INFO    ]  hyphaesbin.tnf_gene               ✅ STEP 1 DONE  :  TNF whole-contig vectorized (streaming)  [24.9s]
+2026-11-09 22:36:00  [INFO    ]  hyphaesbin.tnf_gene             
+2026-11-09 22:36:00  [DEBUG   ]  hyphaesbin.checkpoint           Checkpoint saved: /home/skkumara/zostera_2000/checkpoints/phase3_tnf.done
+2026-11-09 22:36:00  [INFO    ]  hyphaesbin.main                   ✅ STEP 3 DONE  :  TNF COMPOSITION  [25.0s]
+2026-11-09 22:36:00  [INFO    ]  hyphaesbin.main                 
+2026-11-09 22:36:00  [INFO    ]  hyphaesbin.main                 CONTIGS  total=91,537
+2026-11-09 22:36:00  [INFO    ]  hyphaesbin.main                 OUTPUT  tnf_features = /home/skkumara/zostera_2000/tnf_gene/tnf_features.npy
+2026-11-09 22:36:00  [INFO    ]  hyphaesbin.main                 CHECKPT [phase4_te]  RECOMPUTED
+2026-11-09 22:36:00  [INFO    ]  hyphaesbin.main                 
+2026-11-09 22:36:00  [INFO    ]  hyphaesbin.main                 ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+2026-11-09 22:36:00  [INFO    ]  hyphaesbin.main                   STEP 4 / 6   TE COMPOSITION
+2026-11-09 22:36:00  [INFO    ]  hyphaesbin.main                 ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+2026-11-09 22:36:00  [INFO    ]  hyphaesbin.hyphaesbin.te_composition  
+2026-11-09 22:36:00  [INFO    ]  hyphaesbin.hyphaesbin.te_composition  ╔════════════════════════════════════════════════════════════════════╗
+2026-11-09 22:36:00  [INFO    ]  hyphaesbin.hyphaesbin.te_composition  ║          TE COMPOSITION V33 — UNIFIED MODULE                       ║
+2026-11-09 22:36:00  [INFO    ]  hyphaesbin.hyphaesbin.te_composition  ╚════════════════════════════════════════════════════════════════════╝
+2026-11-09 22:36:00  [INFO    ]  hyphaesbin.hyphaesbin.te_composition    search   : MMseqs2 (~20 min / 500k contigs)
+2026-11-09 22:36:00  [INFO    ]  hyphaesbin.hyphaesbin.te_composition    schema   : V22_5D (5D — TE_richness, AbsTE_sqrt, DNA/LTR/Unclassified ratio)
+2026-11-09 22:36:00  [INFO    ]  hyphaesbin.hyphaesbin.te_composition    scaffold : /home/skkumara/zostera_2000/preprocessing/final/final_clean_unmasked.fasta  (expected: UNMASKED assembly)
+2026-11-09 22:36:00  [INFO    ]  hyphaesbin.hyphaesbin.te_composition    funtedb  : /DATA_LUN/skkumara/databases/MycoMobilome_v1.1/MycoMobilome_v1.1-clustered_80_TE_library.fasta
+2026-11-09 22:36:00  [INFO    ]  hyphaesbin.hyphaesbin.te_composition    threads  : 16
+2026-11-09 22:36:00  [INFO    ]  hyphaesbin.hyphaesbin.te_composition  
+2026-11-09 22:36:01  [INFO    ]  hyphaesbin.hyphaesbin.te_composition  Contigs: 91,537  longest: 189,353 bp
+2026-11-09 22:36:01  [INFO    ]  hyphaesbin.hyphaesbin.te_composition  TE DB: direct file → MycoMobilome_v1.1-clustered_80_TE_library.fasta
+2026-11-09 22:36:01  [INFO    ]  hyphaesbin.hyphaesbin.te_composition  TE database: MycoMobilome_v1.1-clustered_80_TE_library.fasta  (814 MB)
+2026-11-09 22:36:01  [INFO    ]  hyphaesbin.hyphaesbin.te_composition  
+2026-11-09 22:36:01  [INFO    ]  hyphaesbin.hyphaesbin.te_composition  ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+2026-11-09 22:36:01  [INFO    ]  hyphaesbin.hyphaesbin.te_composition    STEP 1 / 5   MMSEQS2 NUCLEOTIDE TE SEARCH (FAST MODE)
+2026-11-09 22:36:01  [INFO    ]  hyphaesbin.hyphaesbin.te_composition  ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+2026-11-09 22:36:01  [INFO    ]  hyphaesbin.hyphaesbin.te_composition  sensitivity=5.7  min_seq_id=0.7  evalue=1e-05  max_seq_len=100000  mmseqs_version=18.8cc5c
+2026-11-09 22:36:01  [INFO    ]  hyphaesbin.hyphaesbin.te_composition  CMD: mmseqs easy-search /home/skkumara/zostera_2000/preprocessing/final/final_clean_unmasked.fasta /DATA_LUN/skkumara/databases/MycoMobilome_v1.1/MycoMobilome_v1.1-clustered_80_TE_library.fasta /home/skkumara/zostera_2000/te_...
+2026-11-09 22:37:46  [INFO    ]  hyphaesbin.hyphaesbin.te_composition  MMseqs2: total=6,593  kept=4,724  skipped(RNA)=1,869  malformed=0
+2026-11-09 22:37:46  [INFO    ]  hyphaesbin.hyphaesbin.te_composition  MMseqs2: 1,545 contigs with TE signal | {'DNA': 234, 'Unclassified': 1159, 'LTR': 169, 'LINE': 210}
+2026-11-09 22:37:46  [DEBUG   ]  hyphaesbin.checkpoint           Checkpoint saved: /home/skkumara/zostera_2000/te_composition/checkpoints/te_mmseqs2_search.done
+2026-11-09 22:37:46  [INFO    ]  hyphaesbin.hyphaesbin.te_composition    ✅ STEP 1 DONE  :  MMseqs2 TE search  [1.7min]
+2026-11-09 22:37:46  [INFO    ]  hyphaesbin.hyphaesbin.te_composition  
+2026-11-09 22:37:46  [INFO    ]  hyphaesbin.hyphaesbin.te_composition  
+2026-11-09 22:37:46  [INFO    ]  hyphaesbin.hyphaesbin.te_composition  ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+2026-11-09 22:37:46  [INFO    ]  hyphaesbin.hyphaesbin.te_composition    STEP 2 / 5   BUILD V22_5D FEATURE MATRIX (5D)
+2026-11-09 22:37:46  [INFO    ]  hyphaesbin.hyphaesbin.te_composition  ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+2026-11-09 22:37:46  [INFO    ]  hyphaesbin.hyphaesbin.te_composition  V22_5D: (91537, 5)
+2026-11-09 22:37:46  [INFO    ]  hyphaesbin.hyphaesbin.te_composition    Features  : ['TE_richness', 'AbsTE_sqrt', 'DNA_ratio', 'LTR_ratio', 'Unclassified_ratio']
+2026-11-09 22:37:46  [INFO    ]  hyphaesbin.hyphaesbin.te_composition    Means     : [0.008899999782443047, 0.002899999963119626, 0.0019000000320374966, 0.0015999999595806003, 0.012299999594688416]
+2026-11-09 22:37:46  [INFO    ]  hyphaesbin.hyphaesbin.te_composition    Stds      : [0.0689999982714653, 0.025499999523162842, 0.03970000147819519, 0.037700001150369644, 0.10909999907016754]
+2026-11-09 22:37:46  [INFO    ]  hyphaesbin.hyphaesbin.te_composition    Nonzero   : [1545, 1545, 234, 169, 1159]
+2026-11-09 22:37:46  [INFO    ]  hyphaesbin.hyphaesbin.te_composition    Zero rows : 89,992/91537 (98.3%)
+2026-11-09 22:37:46  [DEBUG   ]  hyphaesbin.checkpoint           Checkpoint saved: /home/skkumara/zostera_2000/te_composition/checkpoints/te_build_features_v22_5d.done
+2026-11-09 22:37:46  [INFO    ]  hyphaesbin.hyphaesbin.te_composition    ✅ STEP 2 DONE  :  V22_5D feature matrix  [0.1s]
+2026-11-09 22:37:46  [INFO    ]  hyphaesbin.hyphaesbin.te_composition  
+2026-11-09 22:37:46  [INFO    ]  hyphaesbin.hyphaesbin.te_composition  
+2026-11-09 22:37:46  [INFO    ]  hyphaesbin.hyphaesbin.te_composition  ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+2026-11-09 22:37:46  [INFO    ]  hyphaesbin.hyphaesbin.te_composition    STEP 3 / 5   COMPUTE TE CONFIDENCE WEIGHTS
+2026-11-09 22:37:46  [INFO    ]  hyphaesbin.hyphaesbin.te_composition  ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+2026-11-09 22:37:46  [INFO    ]  hyphaesbin.hyphaesbin.te_composition  TE weights: nonzero=1,545/91537  range=[0.000, 0.587]  mean_quality(nonzero)=76.0
+2026-11-09 22:37:46  [DEBUG   ]  hyphaesbin.checkpoint           Checkpoint saved: /home/skkumara/zostera_2000/te_composition/checkpoints/te_weights.done
+2026-11-09 22:37:46  [INFO    ]  hyphaesbin.hyphaesbin.te_composition    ✅ STEP 3 DONE  :  TE confidence weights  [0.1s]
+2026-11-09 22:37:46  [INFO    ]  hyphaesbin.hyphaesbin.te_composition  
+2026-11-09 22:37:46  [INFO    ]  hyphaesbin.hyphaesbin.te_composition  
+2026-11-09 22:37:46  [INFO    ]  hyphaesbin.hyphaesbin.te_composition    te_features.npy : /home/skkumara/zostera_2000/te_composition/te_features.npy  (91537, 5)
+2026-11-09 22:37:46  [INFO    ]  hyphaesbin.hyphaesbin.te_composition    te_weight.npy   : /home/skkumara/zostera_2000/te_composition/te_weight.npy    (91537, 1)
+2026-11-09 22:37:46  [INFO    ]  hyphaesbin.hyphaesbin.te_composition    schema.json     : /home/skkumara/zostera_2000/te_composition/schema.json
+2026-11-09 22:37:46  [INFO    ]  hyphaesbin.hyphaesbin.te_composition    zero rows       : 89,992/91537 (98.3%)
+2026-11-09 22:37:46  [INFO    ]  hyphaesbin.hyphaesbin.te_composition    total time      : 1.8 min
+2026-11-09 22:37:46  [INFO    ]  hyphaesbin.hyphaesbin.te_composition  
+2026-11-09 22:37:46  [DEBUG   ]  hyphaesbin.checkpoint           Checkpoint saved: /home/skkumara/zostera_2000/checkpoints/phase4_te.done
+2026-11-09 22:37:46  [INFO    ]  hyphaesbin.main                   ✅ STEP 4 DONE  :  TE COMPOSITION  [1.8min]
+2026-11-09 22:37:46  [INFO    ]  hyphaesbin.main                 
+2026-11-09 22:37:46  [INFO    ]  hyphaesbin.main                 OUTPUT  te_features = /home/skkumara/zostera_2000/te_composition/te_features.npy
+2026-11-09 22:37:46  [INFO    ]  hyphaesbin.modality_runs        MULTI-RUN  requested=['tetnfcov', 'tnfcov']  (seed run 'tetnfcov' is always encoded first)
+2026-11-09 22:37:46  [INFO    ]  hyphaesbin.modality_runs        
+2026-11-09 22:37:46  [INFO    ]  hyphaesbin.modality_runs        === RUN 'tetnfcov'  modalities=['tnf', 'te', 'cov']  -> /home/skkumara/zostera_2000/runs/tetnfcov ===
+2026-11-09 22:37:46  [INFO    ]  hyphaesbin.modality_runs        [tetnfcov] encoder not cached: no cache marker (never finished in this folder)
+2026-11-09 22:37:46  [INFO    ]  hyphaesbin.encoder              Active modalities: tnf=True te=True cov=True
+2026-11-09 22:37:46  [INFO    ]  hyphaesbin.encoder              Using CPU (explicitly requested via config)
+2026-11-09 22:37:46  [INFO    ]  hyphaesbin.encoder              PyTorch threads: 32
+2026-11-09 22:37:46  [INFO    ]  hyphaesbin.encoder              Verifying contig alignment across active modalities...
+2026-11-09 22:37:46  [INFO    ]  hyphaesbin.encoder              Contig alignment OK: 91,537 contigs, order_hash=bbf6fa83b5e416a9, modalities checked=['tnf', 'te', 'cov']
+2026-11-09 22:37:46  [INFO    ]  hyphaesbin.encoder              Loading features...
+2026-11-09 22:37:46  [INFO    ]  hyphaesbin.encoder              TNF: shape=(91537, 136) min=0.0000 max=0.2005 mean=0.0074 zero_rows=0
+2026-11-09 22:37:46  [WARNING ]  hyphaesbin.encoder              TE: 89,992/91,537 (98%) rows all-zero (expected for sparse signals like TE)
+2026-11-09 22:37:46  [INFO    ]  hyphaesbin.encoder              TE: shape=(91537, 5) min=0.0000 max=1.0000 mean=0.0055 zero_rows=89,992
+2026-11-09 22:37:46  [INFO    ]  hyphaesbin.encoder              COV: shape=(91537, 5) min=0.0000 max=3.3292 mean=0.4818 zero_rows=0
+2026-11-09 22:37:46  [INFO    ]  hyphaesbin.encoder              
+2026-11-09 22:37:46  [INFO    ]  hyphaesbin.encoder              +==================================================================+
+2026-11-09 22:37:46  [INFO    ]  hyphaesbin.encoder              |            HYPHAES ENCODER v8.2 -- TNF + TE + COV                    |
+2026-11-09 22:37:46  [INFO    ]  hyphaesbin.encoder              +==================================================================+
+2026-11-09 22:37:46  [INFO    ]  hyphaesbin.encoder                n_contigs=91,537  batch_size=183 (auto)
+2026-11-09 22:37:46  [INFO    ]  hyphaesbin.encoder                modalities: TNF + TE + COV
+2026-11-09 22:37:46  [INFO    ]  hyphaesbin.encoder              EncoderConfig:
+2026-11-09 22:37:46  [INFO    ]  hyphaesbin.encoder                tnf_include : True   te_include : True   cov_include : True   allow_missing_modalities=False
+2026-11-09 22:37:46  [INFO    ]  hyphaesbin.encoder                input dims  : TNF=136 TE=5 COV=5
+2026-11-09 22:37:46  [INFO    ]  hyphaesbin.encoder                latent dims : TNF=32 TE=5 COV=3 -> FINAL=40
+2026-11-09 22:37:46  [INFO    ]  hyphaesbin.encoder                beta        : TNF=0.01 TE=0.1 COV=0.1
+2026-11-09 22:37:46  [INFO    ]  hyphaesbin.encoder                kl_anneal   : 50 epochs  free_bits=0.01
+2026-11-09 22:37:46  [INFO    ]  hyphaesbin.encoder                epochs      : tnf=75 te=50 cov=50 phase2=50
+2026-11-09 22:37:46  [INFO    ]  hyphaesbin.encoder                lr          : phase1=0.001 phase2=5e-05
+2026-11-09 22:37:46  [INFO    ]  hyphaesbin.encoder                loss_scale  : fusion(recon)=0.05  [phase1 loss_scale_tnf/te/cov are inert: independent sub-VAEs + Adam]
+2026-11-09 22:37:46  [INFO    ]  hyphaesbin.encoder                fusion_mode : contig_weighted  gate_entropy_weight=0.0
+2026-11-09 22:37:46  [INFO    ]  hyphaesbin.encoder                device      : cpu   batch_size=183  dropout=0.1  seed=32
+2026-11-09 22:37:46  [INFO    ]  hyphaesbin.encoder                [v8] Phase 2: sub-encoders FROZEN, fusion trained via per-contig weighted reconstruction-through-fusion loss
+2026-11-09 22:37:46  [INFO    ]  hyphaesbin.encoder              
+2026-11-09 22:37:46  [INFO    ]  hyphaesbin.encoder              TNF_w: zero=0 full=22,626 mean=0.688
+2026-11-09 22:37:46  [INFO    ]  hyphaesbin.encoder              TE_w: zero=89,992 full=0 mean=0.004
+2026-11-09 22:37:46  [INFO    ]  hyphaesbin.encoder              Normalizing features...
+2026-11-09 22:37:46  [INFO    ]  hyphaesbin.encoder              TNF: normalized to zero mean unit variance
+2026-11-09 22:37:46  [INFO    ]  hyphaesbin.encoder              COV: normalized to zero mean unit variance (statistics computed over 91,537/91,537 valid rows only)
+2026-11-09 22:37:46  [INFO    ]  hyphaesbin.encoder              TE: normalized to zero mean unit variance
+2026-11-09 22:37:46  [INFO    ]  hyphaesbin.encoder              
+2026-11-09 22:37:46  [INFO    ]  hyphaesbin.encoder              PHASE 1: Independent encoder training
+2026-11-09 22:37:46  [INFO    ]  hyphaesbin.encoder              ----------------------------------------
+2026-11-09 22:37:47  [INFO    ]  hyphaesbin.encoder              Phase 1 [tnf]: input=136D -> latent=32D hidden=512
+2026-11-09 22:37:53  [INFO    ]  hyphaesbin.encoder                tnf ep   1/75 | loss=0.3041 recon=0.2893 kl=73.9186 beta=0.000 lr=1.00e-03
+2026-11-09 22:38:37  [INFO    ]  hyphaesbin.encoder                tnf ep  10/75 | loss=0.2677 recon=0.1935 kl=37.0895 beta=0.002 lr=9.61e-04
+2026-11-09 22:39:27  [INFO    ]  hyphaesbin.encoder                tnf ep  20/75 | loss=0.3178 recon=0.2185 kl=24.8213 beta=0.004 lr=8.51e-04
+2026-11-09 22:40:17  [INFO    ]  hyphaesbin.encoder                tnf ep  30/75 | loss=0.3546 recon=0.2446 kl=18.3400 beta=0.006 lr=6.89e-04
+2026-11-09 22:41:06  [INFO    ]  hyphaesbin.encoder                tnf ep  40/75 | loss=0.3831 recon=0.2684 kl=14.3373 beta=0.008 lr=5.03e-04
+2026-11-09 22:41:54  [INFO    ]  hyphaesbin.encoder                tnf ep  50/75 | loss=0.4057 recon=0.2879 kl=11.7832 beta=0.010 lr=3.25e-04
+2026-11-09 22:42:43  [INFO    ]  hyphaesbin.encoder                tnf ep  60/75 | loss=0.4034 recon=0.2873 kl=11.6064 beta=0.010 lr=1.86e-04
+2026-11-09 22:43:36  [INFO    ]  hyphaesbin.encoder                tnf ep  70/75 | loss=0.4017 recon=0.2863 kl=11.5396 beta=0.010 lr=1.10e-04
+2026-11-09 22:44:04  [INFO    ]  hyphaesbin.encoder                tnf ep  75/75 | loss=0.4016 recon=0.2863 kl=11.5296 beta=0.010 lr=1.00e-04
+2026-11-09 22:44:04  [INFO    ]  hyphaesbin.encoder                tnf done in 376s
+2026-11-09 22:44:05  [INFO    ]  hyphaesbin.encoder                [tnf] latent std=0.5920
+2026-11-09 22:44:05  [DEBUG   ]  hyphaesbin.checkpoint           Checkpoint saved: /home/skkumara/zostera_2000/runs/tetnfcov/encoder/checkpoints/tnf/checkpoints/tnf_encoder.done
+2026-11-09 22:44:05  [INFO    ]  hyphaesbin.encoder              Phase 1 [cov]: input=5D -> latent=3D hidden=32
+2026-11-09 22:44:08  [INFO    ]  hyphaesbin.encoder                cov ep   1/50 | loss=0.3438 recon=0.3307 kl=6.5595 beta=0.002 lr=9.99e-04
+2026-11-09 22:44:33  [INFO    ]  hyphaesbin.encoder                cov ep  10/50 | loss=0.1175 recon=0.0394 kl=3.9056 beta=0.020 lr=9.14e-04
+2026-11-09 22:45:02  [INFO    ]  hyphaesbin.encoder                cov ep  20/50 | loss=0.1812 recon=0.0614 kl=2.9936 beta=0.040 lr=6.89e-04
+2026-11-09 22:45:31  [INFO    ]  hyphaesbin.encoder                cov ep  30/50 | loss=0.2337 recon=0.0825 kl=2.5203 beta=0.060 lr=4.11e-04
+2026-11-09 22:45:59  [INFO    ]  hyphaesbin.encoder                cov ep  40/50 | loss=0.2785 recon=0.1034 kl=2.1887 beta=0.080 lr=1.86e-04
+2026-11-09 22:46:29  [INFO    ]  hyphaesbin.encoder                cov ep  50/50 | loss=0.3188 recon=0.1246 kl=1.9419 beta=0.100 lr=1.00e-04
+2026-11-09 22:46:29  [INFO    ]  hyphaesbin.encoder                cov done in 144s
+2026-11-09 22:46:29  [INFO    ]  hyphaesbin.encoder                [cov] latent std=0.7937
+2026-11-09 22:46:29  [DEBUG   ]  hyphaesbin.checkpoint           Checkpoint saved: /home/skkumara/zostera_2000/runs/tetnfcov/encoder/checkpoints/cov/checkpoints/cov_encoder.done
+2026-11-09 22:46:29  [INFO    ]  hyphaesbin.encoder              Phase 1 [te]: input=5D -> latent=5D hidden=32
+2026-11-09 22:46:32  [INFO    ]  hyphaesbin.encoder                te ep   1/50 | loss=28.1312 recon=28.1212 kl=5.0085 beta=0.002 lr=9.99e-04
+2026-11-09 22:46:59  [INFO    ]  hyphaesbin.encoder                te ep  10/50 | loss=0.5946 recon=0.4541 kl=7.0281 beta=0.020 lr=9.14e-04
+2026-11-09 22:47:29  [INFO    ]  hyphaesbin.encoder                te ep  20/50 | loss=0.6656 recon=0.4439 kl=5.5441 beta=0.040 lr=6.89e-04
+2026-11-09 22:47:59  [INFO    ]  hyphaesbin.encoder                te ep  30/50 | loss=0.6074 recon=0.3203 kl=4.7858 beta=0.060 lr=4.11e-04
+2026-11-09 22:48:28  [INFO    ]  hyphaesbin.encoder                te ep  40/50 | loss=0.6403 recon=0.2925 kl=4.3481 beta=0.080 lr=1.86e-04
+2026-11-09 22:48:58  [INFO    ]  hyphaesbin.encoder                te ep  50/50 | loss=0.7749 recon=0.3906 kl=3.8427 beta=0.100 lr=1.00e-04
+2026-11-09 22:48:58  [INFO    ]  hyphaesbin.encoder                te done in 148s
+2026-11-09 22:48:59  [INFO    ]  hyphaesbin.encoder                [te] latent std=1.6723
+2026-11-09 22:48:59  [DEBUG   ]  hyphaesbin.checkpoint           Checkpoint saved: /home/skkumara/zostera_2000/runs/tetnfcov/encoder/checkpoints/te/checkpoints/te_encoder.done
+2026-11-09 22:48:59  [INFO    ]  hyphaesbin.encoder              Phase 1 complete in 672s  |  Latent std -- TNF:0.5920 TE:1.6723 COV:0.7937
+2026-11-09 22:48:59  [INFO    ]  hyphaesbin.encoder              
+2026-11-09 22:48:59  [INFO    ]  hyphaesbin.encoder              PHASE 2: Joint fusion training (v8 -- frozen encoders, fusion_mode='contig_weighted', per-contig weighted reconstruction-through-fusion loss)
+2026-11-09 22:48:59  [INFO    ]  hyphaesbin.encoder              ----------------------------------------
+2026-11-09 22:48:59  [INFO    ]  hyphaesbin.encoder              Phase 2: Joint fusion training (TNF+TE+COV) -- [v8] sub-encoders FROZEN, gate='contig_weighted', per-contig weighted reconstruction-through-fusion loss
+2026-11-09 22:48:59  [INFO    ]  hyphaesbin.encoder                gate: lr=0.001 (rest 5e-05) reliability_prior=True balance_dims=True entropy_weight=0.0
+2026-11-09 22:49:03  [INFO    ]  hyphaesbin.encoder                Joint ep   1/50 | recon_loss=0.0220 | w_tnf_mean=0.413 w_tnf_std=0.389 w_te_mean=0.014 w_te_std=0.025 w_cov_mean=0.574 w_cov_std=0.394
+2026-11-09 22:49:42  [INFO    ]  hyphaesbin.encoder                Joint ep  10/50 | recon_loss=0.0039 | w_tnf_mean=0.564 w_tnf_std=0.055 w_te_mean=0.077 w_te_std=0.043 w_cov_mean=0.359 w_cov_std=0.031
+2026-11-09 22:50:26  [INFO    ]  hyphaesbin.encoder                Joint ep  20/50 | recon_loss=0.0030 | w_tnf_mean=0.573 w_tnf_std=0.039 w_te_mean=0.060 w_te_std=0.036 w_cov_mean=0.367 w_cov_std=0.026
+2026-11-09 22:51:11  [INFO    ]  hyphaesbin.encoder                Joint ep  30/50 | recon_loss=0.0028 | w_tnf_mean=0.573 w_tnf_std=0.031 w_te_mean=0.058 w_te_std=0.031 w_cov_mean=0.369 w_cov_std=0.020
+2026-11-09 22:51:53  [INFO    ]  hyphaesbin.encoder                Joint ep  40/50 | recon_loss=0.0027 | w_tnf_mean=0.585 w_tnf_std=0.031 w_te_mean=0.052 w_te_std=0.030 w_cov_mean=0.363 w_cov_std=0.019
+2026-11-09 22:52:33  [INFO    ]  hyphaesbin.encoder                Joint ep  50/50 | recon_loss=0.0027 | w_tnf_mean=0.586 w_tnf_std=0.030 w_te_mean=0.052 w_te_std=0.030 w_cov_mean=0.362 w_cov_std=0.021
+2026-11-09 22:52:33  [INFO    ]  hyphaesbin.encoder                Joint done in 214s
+2026-11-09 22:52:33  [INFO    ]  hyphaesbin.encoder                Post-joint std (frozen, == Phase 1, no drift): TNF=0.5920 TE=1.6723 COV=0.7937
+2026-11-09 22:52:33  [INFO    ]  hyphaesbin.encoder                Final latent std=0.5648
+2026-11-09 22:52:33  [INFO    ]  hyphaesbin.encoder                Modality influence (ablation share): tnf=0.469  te=0.205  cov=0.326   | mean gate: tnf=0.585  te=0.054  cov=0.360
+2026-11-09 22:52:33  [INFO    ]  hyphaesbin.encoder                Saved per-contig fusion gate weights: /home/skkumara/zostera_2000/runs/tetnfcov/encoder/contig_fusion_weights.npy shape=(91537, 3) (columns=['tnf', 'te', 'cov'])
+2026-11-09 22:52:33  [DEBUG   ]  hyphaesbin.checkpoint           Checkpoint saved: /home/skkumara/zostera_2000/runs/tetnfcov/encoder/checkpoints/joint/checkpoints/joint_fusion.done
+2026-11-09 22:52:33  [INFO    ]  hyphaesbin.encoder              Phase 2 complete in 214s
+2026-11-09 22:52:33  [INFO    ]  hyphaesbin.encoder              
+2026-11-09 22:52:33  [INFO    ]  hyphaesbin.encoder              ====================================================================
+2026-11-09 22:52:33  [INFO    ]  hyphaesbin.encoder                ENCODER v8.2 COMPLETE
+2026-11-09 22:52:33  [INFO    ]  hyphaesbin.encoder                n_contigs    : 91,537
+2026-11-09 22:52:33  [INFO    ]  hyphaesbin.encoder                modalities   : TNF + TE + COV
+2026-11-09 22:52:33  [INFO    ]  hyphaesbin.encoder                latent_tnf   : (91537, 32)  std=0.5920
+2026-11-09 22:52:33  [INFO    ]  hyphaesbin.encoder                latent_te    : (91537, 5)   std=1.6723
+2026-11-09 22:52:33  [INFO    ]  hyphaesbin.encoder                latent_cov   : (91537, 3)  std=0.7937
+2026-11-09 22:52:33  [INFO    ]  hyphaesbin.encoder                final_latent : (91537, 40)  std=0.5648
+2026-11-09 22:52:33  [INFO    ]  hyphaesbin.encoder                fusion_mode  : contig_weighted
+2026-11-09 22:52:33  [INFO    ]  hyphaesbin.encoder                Fusion weights: {'w_tnf_mean': 0.5851649045944214, 'w_tnf_std': 0.03147866204380989, 'w_te_mean': 0.05446454510092735, 'w_te_std': 0.03086598962545395, 'w_cov_mean': 0.36037057638168335, 'w_cov_std': 0.020113179460167885}
+2026-11-09 22:52:33  [INFO    ]  hyphaesbin.encoder                Output: /home/skkumara/zostera_2000/runs/tetnfcov/encoder
+2026-11-09 22:52:33  [INFO    ]  hyphaesbin.encoder              ====================================================================
+2026-11-09 22:52:33  [INFO    ]  hyphaesbin.modality_runs        [tetnfcov] clustering not cached: no cache marker (never finished in this folder)
+2026-11-09 22:52:33  [INFO    ]  hyphaesbin.clustering           
+2026-11-09 22:52:33  [INFO    ]  hyphaesbin.clustering           +==================================================================+
+2026-11-09 22:52:33  [INFO    ]  hyphaesbin.clustering           |          HYPHAES CLUSTERING v8.12-marker-free -- Config-driven          |
+2026-11-09 22:52:33  [INFO    ]  hyphaesbin.clustering           +==================================================================+
+2026-11-09 22:52:33  [INFO    ]  hyphaesbin.clustering           Loading inputs...
+2026-11-09 22:52:33  [INFO    ]  hyphaesbin.clustering           Canonical contig order: 91,537 IDs, order_hash=bbf6fa83b5e416a9 (verified against /home/skkumara/zostera_2000/runs/tetnfcov/encoder/encoder_manifest.json)
+2026-11-09 22:52:33  [INFO    ]  hyphaesbin.clustering             final_latent: (91537, 40)  std=0.5648
+2026-11-09 22:52:35  [INFO    ]  hyphaesbin.clustering           Loaded 91,537 sequences from /home/skkumara/zostera_2000/preprocessing/final/final_clean_unmasked.fasta
+2026-11-09 22:52:35  [INFO    ]  hyphaesbin.clustering             cov_features: (91537, 7)  valid_mask=0 (placeholder) contigs: 0/91,537
+2026-11-09 22:52:35  [INFO    ]  hyphaesbin.clustering             n_contigs=91,537  tnf_weights_zero=0  te_weights_zero=89,992
+2026-11-09 22:52:35  [INFO    ]  hyphaesbin.clustering           Contig classification supplied: 91,537/91,537 clustering contigs have a label
+2026-11-09 22:52:35  [INFO    ]  hyphaesbin.clustering           Anchors: 22,740/91,537 (min_len=5000bp min_tnf_w=0.80 max_cov_var=2.0)
+2026-11-09 22:52:35  [INFO    ]  hyphaesbin.clustering           Length+validity filter (>=2000bp, valid_mask>0): 91,537 kept | 0 too_short | 0 invalid_coverage -> excluded
+2026-11-09 22:52:35  [INFO    ]  hyphaesbin.clustering           ClusteringConfig:
+2026-11-09 22:52:35  [INFO    ]  hyphaesbin.clustering             cluster_min_contig_len : 2000bp
+2026-11-09 22:52:35  [INFO    ]  hyphaesbin.clustering             hdbscan                : min_cluster=30 min_samples=20 epsilon=0.0 method=eom max_cluster_size=20000
+2026-11-09 22:52:35  [INFO    ]  hyphaesbin.clustering             soft_prob_min          : 0.35
+2026-11-09 22:52:35  [INFO    ]  hyphaesbin.clustering             noise_max_distance     : 1.0
+2026-11-09 22:52:35  [INFO    ]  hyphaesbin.clustering             refinement_max_distance: 0.35
+2026-11-09 22:52:35  [INFO    ]  hyphaesbin.clustering             bin_filter             : min_contigs=1 min_len=500,000bp min_n50=1000bp
+2026-11-09 22:52:35  [INFO    ]  hyphaesbin.clustering             skani_ani_threshold    : 99.0%
+2026-11-09 22:52:35  [INFO    ]  hyphaesbin.clustering             run_eukcc=True  eukcc_merge_enabled=False
+2026-11-09 22:52:35  [INFO    ]  hyphaesbin.clustering             backend                : cpu  threads=32  seed=42
+2026-11-09 22:52:35  [INFO    ]  hyphaesbin.clustering             compute_silhouette     : False
+2026-11-09 22:52:35  [INFO    ]  hyphaesbin.clustering             noise_rescue           : stage=early  candidate=centroid
+2026-11-09 22:52:35  [INFO    ]  hyphaesbin.clustering             refine_cov_standardize : False  (v8.9: per-sample coverage z-scoring in refinement statistics)
+2026-11-09 22:52:35  [INFO    ]  hyphaesbin.clustering             resume=True
+2026-11-09 22:52:35  [INFO    ]  hyphaesbin.clustering           Running HDBSCAN on 91,537 contigs in 40D latent space (backend requested=cpu -> resolved=cpu, hdbscan==0.8.44)...
+2026-11-09 22:52:35  [INFO    ]  hyphaesbin.clustering             method=eom  min_cluster_size=30  min_samples=20  epsilon=0.0  max_cluster_size=20000  seed=42
+2026-11-09 22:53:56  [INFO    ]  hyphaesbin.clustering           HDBSCAN done in 81s (cpu): 20 bins | 65,300 noise post-filter (71.3%) -- of which 64,907 were genuinely HDBSCAN-native noise and 393 were assigned by HDBSCAN but rejected by soft_prob_min=0.35 | 65,300 low-prob filtered total
+2026-11-09 22:53:56  [DEBUG   ]  hyphaesbin.checkpoint           Checkpoint saved: /home/skkumara/zostera_2000/runs/tetnfcov/clustering/checkpoints/hdbscan/checkpoints/hdbscan.done
+2026-11-09 22:53:56  [INFO    ]  hyphaesbin.clustering           GATE  wide search: ON; fixed (not searched): ['hdbscan_min_cluster_size', 'hdbscan_min_samples']
+2026-11-09 22:54:05  [INFO    ]  hyphaesbin.hyphaesbin.clustering.quality_gate  GATE  01_hdbscan_raw             baseline  bins=20 noise(pool)=70.9% noise(eligible)=70.9% bp=50.1% sil=0.316 CH=3515 DB=1.137 kNN10=1.000 kNN50=0.999
+2026-11-09 22:55:10  [INFO    ]  hyphaesbin.clustering           Conservative rescue: 48338/65300 assigned; original bins frozen
+2026-11-09 22:55:27  [INFO    ]  hyphaesbin.clustering             bin merge guards refused 1 candidate merge(s) -> binmerge_refused.tsv
+2026-11-09 22:55:27  [INFO    ]  hyphaesbin.clustering             bin merge: [np.int64(16)] -> 15
+2026-11-09 22:55:27  [INFO    ]  hyphaesbin.clustering           Bin merge (tnf_latent): 1 bin(s) absorbed -> binmerge_log.tsv
+2026-11-09 22:55:35  [INFO    ]  hyphaesbin.clustering           Filtering low-quality bins...
+2026-11-09 22:55:35  [INFO    ]  hyphaesbin.clustering           Bins kept: 18 | Removed: 1
+2026-11-09 22:55:35  [INFO    ]  hyphaesbin.clustering             Removed reason: too_short x 1
+2026-11-09 22:55:43  [INFO    ]  hyphaesbin.hyphaesbin.clustering.quality_gate  GATE  05_after_bin_filter        not gated (bin-size rule (min_bin_length_bp / n50 / contigs))  bins=18 noise(pool)=18.6% noise(eligible)=18.6% bp=88.3% sil=0.172 CH=4969 DB=1.765 kNN10=0.988 kNN50=0.985
+2026-11-09 22:55:44  [INFO    ]  hyphaesbin.clustering           Wrote 18 bin(s) -> /home/skkumara/zostera_2000/runs/tetnfcov/clustering/clusters_non_deduplicated
+2026-11-09 22:55:45  [INFO    ]  hyphaesbin.clustering           [dedup] skani dedup (ANI >= 99.0%)...
+2026-11-09 22:55:46  [INFO    ]  hyphaesbin.clustering           [dedup] skani: 18 -> 18 bins (0 removed as redundant)
+2026-11-09 22:55:53  [INFO    ]  hyphaesbin.clustering           EukCC launcher: /DATA_LUN/skkumara/Final/Zosteria_marina/miniforge3/bin/conda run -n eukcc22 ...
+2026-11-09 22:55:53  [INFO    ]  hyphaesbin.clustering           [eukcc] Eukaryote-fraction pre-filter: already applied by the caller (input = filtered bins)
+2026-11-09 22:55:53  [INFO    ]  hyphaesbin.clustering           [eukcc] Running EukCC in per-bin 'single' mode (env=eukcc22) -- guarantees unmerged, per-bin numbers...
+2026-11-09 22:56:50  [INFO    ]  hyphaesbin.clustering           eukcc.csv columns matched: bin='fasta' completeness='completeness' contamination='contamination'
+2026-11-09 23:00:14  [INFO    ]  hyphaesbin.clustering           eukcc.csv columns matched: bin='fasta' completeness='completeness' contamination='contamination'
+2026-11-09 23:04:11  [INFO    ]  hyphaesbin.clustering           eukcc.csv columns matched: bin='fasta' completeness='completeness' contamination='contamination'
+2026-11-09 23:07:12  [INFO    ]  hyphaesbin.clustering           eukcc.csv columns matched: bin='fasta' completeness='completeness' contamination='contamination'
+2026-11-09 23:07:22  [WARNING ]  hyphaesbin.clustering           [eukcc] EukCC single failed for bin_005.fasta (rc=201): 09-11-2026 23:07:22:  No placement marker genes found for bin_005_metaeuk_cleaned.faa. | 09-11-2026 23:07:22:  Wrote output to: /tmp/eukcc_bin_005__ikze1i2/out/eukcc.tsv | ERROR conda.cli.main_run:execute(148): `conda run eukcc single --db /DATA_LUN/skkumara/databases/eukcc2_db_ver_1.1/ --out /tmp/eukcc_bin_005__ikze1i2/out --threads 32 /tmp/eukcc_bin_005__ikze1i2/bin_005.fa` failed. (See above for error)
+2026-11-09 23:08:14  [INFO    ]  hyphaesbin.clustering           eukcc.csv columns matched: bin='fasta' completeness='completeness' contamination='contamination'
+2026-11-09 23:11:17  [INFO    ]  hyphaesbin.clustering           eukcc.csv columns matched: bin='fasta' completeness='completeness' contamination='contamination'
+2026-11-09 23:11:26  [WARNING ]  hyphaesbin.clustering           [eukcc] EukCC single failed for bin_008.fasta (rc=201): 09-11-2026 23:11:26:  No placement marker genes found for bin_008_metaeuk_cleaned.faa. | 09-11-2026 23:11:26:  Wrote output to: /tmp/eukcc_bin_008_f1bannrz/out/eukcc.tsv | ERROR conda.cli.main_run:execute(148): `conda run eukcc single --db /DATA_LUN/skkumara/databases/eukcc2_db_ver_1.1/ --out /tmp/eukcc_bin_008_f1bannrz/out --threads 32 /tmp/eukcc_bin_008_f1bannrz/bin_008.fa` failed. (See above for error)
+2026-11-09 23:13:09  [INFO    ]  hyphaesbin.clustering           eukcc.csv columns matched: bin='fasta' completeness='completeness' contamination='contamination'
+2026-11-09 23:13:24  [WARNING ]  hyphaesbin.clustering           [eukcc] EukCC single failed for bin_010.fasta (rc=201): 09-11-2026 23:13:24:  No placement marker genes found for bin_010_metaeuk_cleaned.faa. | 09-11-2026 23:13:24:  Wrote output to: /tmp/eukcc_bin_010_awsofzs1/out/eukcc.tsv | ERROR conda.cli.main_run:execute(148): `conda run eukcc single --db /DATA_LUN/skkumara/databases/eukcc2_db_ver_1.1/ --out /tmp/eukcc_bin_010_awsofzs1/out --threads 32 /tmp/eukcc_bin_010_awsofzs1/bin_010.fa` failed. (See above for error)
+2026-11-09 23:13:37  [WARNING ]  hyphaesbin.clustering           [eukcc] EukCC single failed for bin_011.fasta (rc=201): 09-11-2026 23:13:37:  No placement marker genes found for bin_011_metaeuk_cleaned.faa. | 09-11-2026 23:13:37:  Wrote output to: /tmp/eukcc_bin_011_7k2wiwna/out/eukcc.tsv | ERROR conda.cli.main_run:execute(148): `conda run eukcc single --db /DATA_LUN/skkumara/databases/eukcc2_db_ver_1.1/ --out /tmp/eukcc_bin_011_7k2wiwna/out --threads 32 /tmp/eukcc_bin_011_7k2wiwna/bin_011.fa` failed. (See above for error)
+2026-11-09 23:13:47  [WARNING ]  hyphaesbin.clustering           [eukcc] EukCC single failed for bin_012.fasta (rc=201): 09-11-2026 23:13:47:  No placement marker genes found for bin_012_metaeuk_cleaned.faa. | 09-11-2026 23:13:47:  Wrote output to: /tmp/eukcc_bin_012_iz9sz55i/out/eukcc.tsv | ERROR conda.cli.main_run:execute(148): `conda run eukcc single --db /DATA_LUN/skkumara/databases/eukcc2_db_ver_1.1/ --out /tmp/eukcc_bin_012_iz9sz55i/out --threads 32 /tmp/eukcc_bin_012_iz9sz55i/bin_012.fa` failed. (See above for error)
+2026-11-09 23:16:41  [INFO    ]  hyphaesbin.clustering           eukcc.csv columns matched: bin='fasta' completeness='completeness' contamination='contamination'
+2026-11-09 23:18:11  [INFO    ]  hyphaesbin.clustering           eukcc.csv columns matched: bin='fasta' completeness='completeness' contamination='contamination'
+2026-11-09 23:20:47  [INFO    ]  hyphaesbin.clustering           eukcc.csv columns matched: bin='fasta' completeness='completeness' contamination='contamination'
+2026-11-09 23:24:03  [INFO    ]  hyphaesbin.clustering           eukcc.csv columns matched: bin='fasta' completeness='completeness' contamination='contamination'
+2026-11-09 23:24:47  [INFO    ]  hyphaesbin.clustering           eukcc.csv columns matched: bin='fasta' completeness='completeness' contamination='contamination'
+2026-11-09 23:25:48  [INFO    ]  hyphaesbin.clustering           eukcc.csv columns matched: bin='fasta' completeness='completeness' contamination='contamination'
+2026-11-09 23:25:48  [INFO    ]  hyphaesbin.clustering           [eukcc] EukCC single-per-bin done: 1796s, 13 bin(s) scored (some bins failed, see log) -> /home/skkumara/zostera_2000/runs/tetnfcov/clustering/eukcc/eukcc.csv
+2026-11-09 23:25:48  [INFO    ]  hyphaesbin.clustering           [post_merge_consistency_check] skani dedup (ANI >= 99.0%)...
+2026-11-09 23:25:49  [INFO    ]  hyphaesbin.clustering           [post_merge_consistency_check] skani: 18 -> 18 bins (0 removed as redundant)
+2026-11-09 23:25:50  [INFO    ]  hyphaesbin.clustering           Wrote 18 final (deduplicated) bin(s) -> /home/skkumara/zostera_2000/runs/tetnfcov/clustering/clusters_deduplicated
+2026-11-09 23:25:57  [INFO    ]  hyphaesbin.hyphaesbin.clustering.quality_gate  GATE  06_final_exported          not gated (final bins after dedup/merge (exported))  bins=18 noise(pool)=18.6% noise(eligible)=18.6% bp=88.3% sil=0.172 CH=4969 DB=1.765 kNN10=0.988 kNN50=0.985
+2026-11-09 23:25:57  [INFO    ]  hyphaesbin.clustering           eukcc.csv columns matched: bin='bin' completeness='completeness' contamination='contamination'
+2026-11-09 23:25:59  [INFO    ]  hyphaesbin.clustering           organelle_policy=separate: 2214 high-confidence organelle contig(s) left out of clusters_nuclear_only/ (clusters_deduplicated/ unchanged)
+2026-11-09 23:26:04  [INFO    ]  hyphaesbin.clustering           Wrote: /home/skkumara/zostera_2000/runs/tetnfcov/clustering/cluster_assignments.tsv, /home/skkumara/zostera_2000/runs/tetnfcov/clustering/cluster_summary.tsv, /home/skkumara/zostera_2000/runs/tetnfcov/clustering/unclustered.tsv, /home/skkumara/zostera_2000/runs/tetnfcov/clustering/cluster_quality.json, /home/skkumara/zostera_2000/runs/tetnfcov/clustering/clustering_manifest.json, /home/skkumara/zostera_2000/runs/tetnfcov/clustering/clustering_stats.json, /home/skkumara/zostera_2000/runs/tetnfcov/clustering/clustering_config.json
+2026-11-09 23:26:04  [INFO    ]  hyphaesbin.clustering           
+2026-11-09 23:26:04  [INFO    ]  hyphaesbin.clustering           ====================================================================
+2026-11-09 23:26:04  [INFO    ]  hyphaesbin.clustering             CLUSTERING v8.12-marker-free COMPLETE
+2026-11-09 23:26:04  [INFO    ]  hyphaesbin.clustering             Contigs total        : 91,537
+2026-11-09 23:26:04  [INFO    ]  hyphaesbin.clustering             Clustered (eligible) : 91,537
+2026-11-09 23:26:04  [INFO    ]  hyphaesbin.clustering             Excluded (too_short) : 0
+2026-11-09 23:26:04  [INFO    ]  hyphaesbin.clustering             Excluded (invalid)   : 0
+2026-11-09 23:26:04  [INFO    ]  hyphaesbin.clustering             HDBSCAN bins         : 20 (backend=cpu)
+2026-11-09 23:26:04  [INFO    ]  hyphaesbin.clustering             After filter         : 18
+2026-11-09 23:26:04  [INFO    ]  hyphaesbin.clustering             After dedup          : 18
+2026-11-09 23:26:04  [INFO    ]  hyphaesbin.clustering             EukCC merges         : 0 (skipped_disabled_in_config)
+2026-11-09 23:26:04  [INFO    ]  hyphaesbin.clustering             Final bins           : 18
+2026-11-09 23:26:04  [INFO    ]  hyphaesbin.clustering             Recruited short      : 0 contigs (0.0 Mb) in final bins
+2026-11-09 23:26:04  [INFO    ]  hyphaesbin.clustering             Unbinned             : 17,046 (all contigs)
+2026-11-09 23:26:04  [INFO    ]  hyphaesbin.clustering             Unbinned (eligible)  : 17,046 (18.6% of 91,537)
+2026-11-09 23:26:04  [INFO    ]  hyphaesbin.clustering             Silhouette           : {'computed': False, 'reason': 'disabled_in_config'}
+2026-11-09 23:26:04  [INFO    ]  hyphaesbin.clustering             non_deduplicated dir : /home/skkumara/zostera_2000/runs/tetnfcov/clustering/clusters_non_deduplicated
+2026-11-09 23:26:04  [INFO    ]  hyphaesbin.clustering             deduplicated dir     : /home/skkumara/zostera_2000/runs/tetnfcov/clustering/clusters_deduplicated
+2026-11-09 23:26:04  [INFO    ]  hyphaesbin.clustering             Summary              : /home/skkumara/zostera_2000/runs/tetnfcov/clustering/cluster_summary.tsv
+2026-11-09 23:26:04  [INFO    ]  hyphaesbin.clustering             Time                 : 2011s (33.5min)
+2026-11-09 23:26:04  [INFO    ]  hyphaesbin.clustering           ====================================================================
+2026-11-09 23:26:04  [INFO    ]  hyphaesbin.modality_runs        
+2026-11-09 23:26:04  [INFO    ]  hyphaesbin.modality_runs        === RUN 'tnfcov'  modalities=['tnf', 'cov']  -> /home/skkumara/zostera_2000/runs/tnfcov ===
+2026-11-09 23:26:04  [INFO    ]  hyphaesbin.modality_runs        [tnfcov] encoder not cached: no cache marker (never finished in this folder)
+2026-11-09 23:26:04  [INFO    ]  hyphaesbin.encoder              Active modalities: tnf=True te=False cov=True
+2026-11-09 23:26:04  [INFO    ]  hyphaesbin.encoder              Using CPU (explicitly requested via config)
+2026-11-09 23:26:04  [INFO    ]  hyphaesbin.encoder              PyTorch threads: 32
+2026-11-09 23:26:04  [INFO    ]  hyphaesbin.encoder              Verifying contig alignment across active modalities...
+2026-11-09 23:26:04  [INFO    ]  hyphaesbin.encoder              Contig alignment OK: 91,537 contigs, order_hash=bbf6fa83b5e416a9, modalities checked=['tnf', 'cov']
+2026-11-09 23:26:04  [INFO    ]  hyphaesbin.encoder              Loading features...
+2026-11-09 23:26:04  [INFO    ]  hyphaesbin.encoder              TNF: shape=(91537, 136) min=0.0000 max=0.2005 mean=0.0074 zero_rows=0
+2026-11-09 23:26:04  [INFO    ]  hyphaesbin.encoder              COV: shape=(91537, 5) min=0.0000 max=3.3292 mean=0.4818 zero_rows=0
+2026-11-09 23:26:04  [INFO    ]  hyphaesbin.encoder              
+2026-11-09 23:26:04  [INFO    ]  hyphaesbin.encoder              +==================================================================+
+2026-11-09 23:26:04  [INFO    ]  hyphaesbin.encoder              |            HYPHAES ENCODER v8.2 -- TNF + COV                         |
+2026-11-09 23:26:04  [INFO    ]  hyphaesbin.encoder              +==================================================================+
+2026-11-09 23:26:04  [INFO    ]  hyphaesbin.encoder                n_contigs=91,537  batch_size=183 (auto)
+2026-11-09 23:26:04  [INFO    ]  hyphaesbin.encoder                modalities: TNF + COV
+2026-11-09 23:26:04  [INFO    ]  hyphaesbin.encoder              EncoderConfig:
+2026-11-09 23:26:04  [INFO    ]  hyphaesbin.encoder                tnf_include : True   te_include : False   cov_include : True   allow_missing_modalities=False
+2026-11-09 23:26:04  [INFO    ]  hyphaesbin.encoder                input dims  : TNF=136 TE=n/a COV=5
+2026-11-09 23:26:04  [INFO    ]  hyphaesbin.encoder                latent dims : TNF=32 TE=DISABLED COV=3 -> FINAL=35
+2026-11-09 23:26:04  [INFO    ]  hyphaesbin.encoder                beta        : TNF=0.01 COV=0.1
+2026-11-09 23:26:04  [INFO    ]  hyphaesbin.encoder                kl_anneal   : 50 epochs  free_bits=0.01
+2026-11-09 23:26:04  [INFO    ]  hyphaesbin.encoder                epochs      : tnf=75 cov=50 phase2=50
+2026-11-09 23:26:04  [INFO    ]  hyphaesbin.encoder                lr          : phase1=0.001 phase2=5e-05
+2026-11-09 23:26:04  [INFO    ]  hyphaesbin.encoder                loss_scale  : fusion(recon)=0.05  [phase1 loss_scale_tnf/te/cov are inert: independent sub-VAEs + Adam]
+2026-11-09 23:26:04  [INFO    ]  hyphaesbin.encoder                fusion_mode : contig_weighted  gate_entropy_weight=0.0
+2026-11-09 23:26:04  [INFO    ]  hyphaesbin.encoder                device      : cpu   batch_size=183  dropout=0.1  seed=32
+2026-11-09 23:26:04  [INFO    ]  hyphaesbin.encoder                [v8] Phase 2: sub-encoders FROZEN, fusion trained via per-contig weighted reconstruction-through-fusion loss
+2026-11-09 23:26:04  [INFO    ]  hyphaesbin.encoder              
+2026-11-09 23:26:04  [INFO    ]  hyphaesbin.encoder              TNF_w: zero=0 full=22,626 mean=0.688
+2026-11-09 23:26:04  [INFO    ]  hyphaesbin.encoder              Normalizing features...
+2026-11-09 23:26:04  [INFO    ]  hyphaesbin.encoder              TNF: normalized to zero mean unit variance
+2026-11-09 23:26:04  [INFO    ]  hyphaesbin.encoder              COV: normalized to zero mean unit variance (statistics computed over 91,537/91,537 valid rows only)
+2026-11-09 23:26:04  [INFO    ]  hyphaesbin.encoder              
+2026-11-09 23:26:04  [INFO    ]  hyphaesbin.encoder              PHASE 1: Independent encoder training
+2026-11-09 23:26:04  [INFO    ]  hyphaesbin.encoder              ----------------------------------------
+2026-11-09 23:26:04  [INFO    ]  hyphaesbin.encoder                [SKIP] [tnf_encoder] (completed )
+2026-11-09 23:26:04  [INFO    ]  hyphaesbin.encoder                [SKIP] [cov_encoder] (completed )
+2026-11-09 23:26:05  [INFO    ]  hyphaesbin.encoder              Phase 1 complete in 0s  |  Latent std -- TNF:0.5920 COV:0.7937
+2026-11-09 23:26:05  [INFO    ]  hyphaesbin.encoder              
+2026-11-09 23:26:05  [INFO    ]  hyphaesbin.encoder              PHASE 2: Joint fusion training (v8 -- frozen encoders, fusion_mode='contig_weighted', per-contig weighted reconstruction-through-fusion loss)
+2026-11-09 23:26:05  [INFO    ]  hyphaesbin.encoder              ----------------------------------------
+2026-11-09 23:26:05  [INFO    ]  hyphaesbin.encoder              Phase 2: Joint fusion training (TNF+COV) -- [v8] sub-encoders FROZEN, gate='contig_weighted', per-contig weighted reconstruction-through-fusion loss
+2026-11-09 23:26:05  [INFO    ]  hyphaesbin.encoder                gate: lr=0.001 (rest 5e-05) reliability_prior=True balance_dims=True entropy_weight=0.0
+2026-11-09 23:26:08  [INFO    ]  hyphaesbin.encoder                Joint ep   1/50 | recon_loss=0.0234 | w_tnf_mean=0.301 w_tnf_std=0.243 w_cov_mean=0.699 w_cov_std=0.243
+2026-11-09 23:26:36  [INFO    ]  hyphaesbin.encoder                Joint ep  10/50 | recon_loss=0.0042 | w_tnf_mean=0.548 w_tnf_std=0.046 w_cov_mean=0.452 w_cov_std=0.046
+2026-11-09 23:27:08  [INFO    ]  hyphaesbin.encoder                Joint ep  20/50 | recon_loss=0.0032 | w_tnf_mean=0.588 w_tnf_std=0.035 w_cov_mean=0.412 w_cov_std=0.035
+2026-11-09 23:27:41  [INFO    ]  hyphaesbin.encoder                Joint ep  30/50 | recon_loss=0.0030 | w_tnf_mean=0.612 w_tnf_std=0.032 w_cov_mean=0.388 w_cov_std=0.032
+2026-11-09 23:28:15  [INFO    ]  hyphaesbin.encoder                Joint ep  40/50 | recon_loss=0.0030 | w_tnf_mean=0.621 w_tnf_std=0.031 w_cov_mean=0.379 w_cov_std=0.031
+2026-11-09 23:28:55  [INFO    ]  hyphaesbin.encoder                Joint ep  50/50 | recon_loss=0.0030 | w_tnf_mean=0.623 w_tnf_std=0.025 w_cov_mean=0.377 w_cov_std=0.025
+2026-11-09 23:28:55  [INFO    ]  hyphaesbin.encoder                Joint done in 170s
+2026-11-09 23:28:55  [INFO    ]  hyphaesbin.encoder                Post-joint std (frozen, == Phase 1, no drift): TNF=0.5920 COV=0.7937
+2026-11-09 23:28:55  [INFO    ]  hyphaesbin.encoder                Final latent std=0.5658
+2026-11-09 23:28:55  [INFO    ]  hyphaesbin.encoder                Modality influence (ablation share): tnf=0.573  cov=0.427   | mean gate: tnf=0.623  cov=0.377
+2026-11-09 23:28:55  [INFO    ]  hyphaesbin.encoder                Saved per-contig fusion gate weights: /home/skkumara/zostera_2000/runs/tnfcov/encoder/contig_fusion_weights.npy shape=(91537, 2) (columns=['tnf', 'cov'])
+2026-11-09 23:28:55  [DEBUG   ]  hyphaesbin.checkpoint           Checkpoint saved: /home/skkumara/zostera_2000/runs/tnfcov/encoder/checkpoints/joint/checkpoints/joint_fusion.done
+2026-11-09 23:28:55  [INFO    ]  hyphaesbin.encoder              Phase 2 complete in 171s
+2026-11-09 23:28:55  [INFO    ]  hyphaesbin.encoder              
+2026-11-09 23:28:55  [INFO    ]  hyphaesbin.encoder              ====================================================================
+2026-11-09 23:28:55  [INFO    ]  hyphaesbin.encoder                ENCODER v8.2 COMPLETE
+2026-11-09 23:28:55  [INFO    ]  hyphaesbin.encoder                n_contigs    : 91,537
+2026-11-09 23:28:55  [INFO    ]  hyphaesbin.encoder                modalities   : TNF + COV
+2026-11-09 23:28:55  [INFO    ]  hyphaesbin.encoder                latent_tnf   : (91537, 32)  std=0.5920
+2026-11-09 23:28:55  [INFO    ]  hyphaesbin.encoder                latent_cov   : (91537, 3)  std=0.7937
+2026-11-09 23:28:55  [INFO    ]  hyphaesbin.encoder                final_latent : (91537, 35)  std=0.5658
+2026-11-09 23:28:55  [INFO    ]  hyphaesbin.encoder                fusion_mode  : contig_weighted
+2026-11-09 23:28:55  [INFO    ]  hyphaesbin.encoder                Fusion weights: {'w_tnf_mean': 0.6232826709747314, 'w_tnf_std': 0.02800844796001911, 'w_cov_mean': 0.37671735882759094, 'w_cov_std': 0.02800844796001911}
+2026-11-09 23:28:55  [INFO    ]  hyphaesbin.encoder                Output: /home/skkumara/zostera_2000/runs/tnfcov/encoder
+2026-11-09 23:28:55  [INFO    ]  hyphaesbin.encoder              ====================================================================
+2026-11-09 23:28:55  [INFO    ]  hyphaesbin.modality_runs        [tnfcov] clustering not cached: no cache marker (never finished in this folder)
+2026-11-09 23:28:55  [INFO    ]  hyphaesbin.clustering           
+2026-11-09 23:28:55  [INFO    ]  hyphaesbin.clustering           +==================================================================+
+2026-11-09 23:28:55  [INFO    ]  hyphaesbin.clustering           |          HYPHAES CLUSTERING v8.12-marker-free -- Config-driven          |
+2026-11-09 23:28:55  [INFO    ]  hyphaesbin.clustering           +==================================================================+
+2026-11-09 23:28:55  [INFO    ]  hyphaesbin.clustering           Loading inputs...
+2026-11-09 23:28:55  [INFO    ]  hyphaesbin.clustering           Canonical contig order: 91,537 IDs, order_hash=bbf6fa83b5e416a9 (verified against /home/skkumara/zostera_2000/runs/tnfcov/encoder/encoder_manifest.json)
+2026-11-09 23:28:55  [INFO    ]  hyphaesbin.clustering             final_latent: (91537, 35)  std=0.5658
+2026-11-09 23:28:57  [INFO    ]  hyphaesbin.clustering           Loaded 91,537 sequences from /home/skkumara/zostera_2000/preprocessing/final/final_clean_unmasked.fasta
+2026-11-09 23:28:57  [INFO    ]  hyphaesbin.clustering             cov_features: (91537, 7)  valid_mask=0 (placeholder) contigs: 0/91,537
+2026-11-09 23:28:57  [INFO    ]  hyphaesbin.clustering             n_contigs=91,537  tnf_weights_zero=0  te_weights_zero=0
+2026-11-09 23:28:57  [INFO    ]  hyphaesbin.clustering           Contig classification supplied: 91,537/91,537 clustering contigs have a label
+2026-11-09 23:28:57  [INFO    ]  hyphaesbin.clustering           Anchors: 22,740/91,537 (min_len=5000bp min_tnf_w=0.80 max_cov_var=2.0)
+2026-11-09 23:28:57  [INFO    ]  hyphaesbin.clustering           Length+validity filter (>=2000bp, valid_mask>0): 91,537 kept | 0 too_short | 0 invalid_coverage -> excluded
+2026-11-09 23:28:57  [INFO    ]  hyphaesbin.clustering           ClusteringConfig:
+2026-11-09 23:28:57  [INFO    ]  hyphaesbin.clustering             cluster_min_contig_len : 2000bp
+2026-11-09 23:28:57  [INFO    ]  hyphaesbin.clustering             hdbscan                : min_cluster=30 min_samples=20 epsilon=0.0 method=eom max_cluster_size=20000
+2026-11-09 23:28:57  [INFO    ]  hyphaesbin.clustering             soft_prob_min          : 0.35
+2026-11-09 23:28:57  [INFO    ]  hyphaesbin.clustering             noise_max_distance     : 1.0
+2026-11-09 23:28:57  [INFO    ]  hyphaesbin.clustering             refinement_max_distance: 0.35
+2026-11-09 23:28:57  [INFO    ]  hyphaesbin.clustering             bin_filter             : min_contigs=1 min_len=500,000bp min_n50=1000bp
+2026-11-09 23:28:57  [INFO    ]  hyphaesbin.clustering             skani_ani_threshold    : 99.0%
+2026-11-09 23:28:57  [INFO    ]  hyphaesbin.clustering             run_eukcc=True  eukcc_merge_enabled=False
+2026-11-09 23:28:57  [INFO    ]  hyphaesbin.clustering             backend                : cpu  threads=32  seed=42
+2026-11-09 23:28:57  [INFO    ]  hyphaesbin.clustering             compute_silhouette     : False
+2026-11-09 23:28:57  [INFO    ]  hyphaesbin.clustering             noise_rescue           : stage=early  candidate=centroid
+2026-11-09 23:28:57  [INFO    ]  hyphaesbin.clustering             refine_cov_standardize : False  (v8.9: per-sample coverage z-scoring in refinement statistics)
+2026-11-09 23:28:57  [INFO    ]  hyphaesbin.clustering             resume=True
+2026-11-09 23:28:57  [INFO    ]  hyphaesbin.clustering           Running HDBSCAN on 91,537 contigs in 35D latent space (backend requested=cpu -> resolved=cpu, hdbscan==0.8.44)...
+2026-11-09 23:28:57  [INFO    ]  hyphaesbin.clustering             method=eom  min_cluster_size=30  min_samples=20  epsilon=0.0  max_cluster_size=20000  seed=42
+2026-11-09 23:30:08  [INFO    ]  hyphaesbin.clustering           HDBSCAN done in 71s (cpu): 21 bins | 64,346 noise post-filter (70.3%) -- of which 64,137 were genuinely HDBSCAN-native noise and 209 were assigned by HDBSCAN but rejected by soft_prob_min=0.35 | 64,346 low-prob filtered total
+2026-11-09 23:30:08  [DEBUG   ]  hyphaesbin.checkpoint           Checkpoint saved: /home/skkumara/zostera_2000/runs/tnfcov/clustering/checkpoints/hdbscan/checkpoints/hdbscan.done
+2026-11-09 23:30:08  [INFO    ]  hyphaesbin.clustering           GATE  wide search: ON; fixed (not searched): ['hdbscan_min_cluster_size', 'hdbscan_min_samples']
+2026-11-09 23:30:13  [INFO    ]  hyphaesbin.hyphaesbin.clustering.quality_gate  GATE  01_hdbscan_raw             baseline  bins=21 noise(pool)=70.1% noise(eligible)=70.1% bp=50.9% sil=0.327 CH=3673 DB=1.127 kNN10=1.000 kNN50=0.999
+2026-11-09 23:31:21  [INFO    ]  hyphaesbin.clustering           Conservative rescue: 49799/64346 assigned; original bins frozen
+2026-11-09 23:31:31  [INFO    ]  hyphaesbin.clustering           Sub-clustering/merging: no latent_te.npy for this run -> TE not used in post-processing
+2026-11-09 23:31:37  [INFO    ]  hyphaesbin.clustering             bin merge guards refused 1 candidate merge(s) -> binmerge_refused.tsv
+2026-11-09 23:31:37  [INFO    ]  hyphaesbin.clustering             bin merge: [np.int64(17)] -> 15
+2026-11-09 23:31:37  [INFO    ]  hyphaesbin.clustering           Bin merge (tnf_latent): 1 bin(s) absorbed -> binmerge_log.tsv
+2026-11-09 23:31:46  [INFO    ]  hyphaesbin.clustering           Filtering low-quality bins...
+2026-11-09 23:31:46  [INFO    ]  hyphaesbin.clustering           Bins kept: 19 | Removed: 1
+2026-11-09 23:31:46  [INFO    ]  hyphaesbin.clustering             Removed reason: too_short x 1
+2026-11-09 23:31:55  [INFO    ]  hyphaesbin.hyphaesbin.clustering.quality_gate  GATE  05_after_bin_filter        not gated (bin-size rule (min_bin_length_bp / n50 / contigs))  bins=19 noise(pool)=16.0% noise(eligible)=16.0% bp=90.0% sil=0.182 CH=5068 DB=1.719 kNN10=0.985 kNN50=0.981
+2026-11-09 23:31:57  [INFO    ]  hyphaesbin.clustering           Wrote 19 bin(s) -> /home/skkumara/zostera_2000/runs/tnfcov/clustering/clusters_non_deduplicated
+2026-11-09 23:31:57  [INFO    ]  hyphaesbin.clustering           [dedup] skani dedup (ANI >= 99.0%)...
+2026-11-09 23:31:58  [INFO    ]  hyphaesbin.clustering           [dedup] skani: 19 -> 19 bins (0 removed as redundant)
+2026-11-09 23:32:00  [INFO    ]  hyphaesbin.clustering           [eukcc] Eukaryote-fraction pre-filter: already applied by the caller (input = filtered bins)
+2026-11-09 23:32:00  [INFO    ]  hyphaesbin.clustering           [eukcc] Running EukCC in per-bin 'single' mode (env=eukcc22) -- guarantees unmerged, per-bin numbers...
+2026-11-09 23:33:04  [INFO    ]  hyphaesbin.clustering           eukcc.csv columns matched: bin='fasta' completeness='completeness' contamination='contamination'
+2026-11-09 23:36:16  [INFO    ]  hyphaesbin.clustering           eukcc.csv columns matched: bin='fasta' completeness='completeness' contamination='contamination'
+2026-11-09 23:36:29  [WARNING ]  hyphaesbin.clustering           [eukcc] EukCC single failed for bin_003.fasta (rc=201): 09-11-2026 23:36:28:  No placement marker genes found for bin_003_metaeuk_cleaned.faa. | 09-11-2026 23:36:28:  Wrote output to: /tmp/eukcc_bin_003_g6ys0vuw/out/eukcc.tsv | ERROR conda.cli.main_run:execute(148): `conda run eukcc single --db /DATA_LUN/skkumara/databases/eukcc2_db_ver_1.1/ --out /tmp/eukcc_bin_003_g6ys0vuw/out --threads 32 /tmp/eukcc_bin_003_g6ys0vuw/bin_003.fa` failed. (See above for error)
+2026-11-09 23:36:47  [WARNING ]  hyphaesbin.clustering           [eukcc] EukCC single failed for bin_004.fasta (rc=201): 09-11-2026 23:36:47:  No placement marker genes found for bin_004_metaeuk_cleaned.faa. | 09-11-2026 23:36:47:  Wrote output to: /tmp/eukcc_bin_004_77l85vuh/out/eukcc.tsv | ERROR conda.cli.main_run:execute(148): `conda run eukcc single --db /DATA_LUN/skkumara/databases/eukcc2_db_ver_1.1/ --out /tmp/eukcc_bin_004_77l85vuh/out --threads 32 /tmp/eukcc_bin_004_77l85vuh/bin_004.fa` failed. (See above for error)
+2026-11-09 23:36:59  [WARNING ]  hyphaesbin.clustering           [eukcc] EukCC single failed for bin_005.fasta (rc=201): 09-11-2026 23:36:58:  No placement marker genes found for bin_005_metaeuk_cleaned.faa. | 09-11-2026 23:36:58:  Wrote output to: /tmp/eukcc_bin_005_zcqaigaa/out/eukcc.tsv | ERROR conda.cli.main_run:execute(148): `conda run eukcc single --db /DATA_LUN/skkumara/databases/eukcc2_db_ver_1.1/ --out /tmp/eukcc_bin_005_zcqaigaa/out --threads 32 /tmp/eukcc_bin_005_zcqaigaa/bin_005.fa` failed. (See above for error)
+2026-11-09 23:38:05  [INFO    ]  hyphaesbin.clustering           eukcc.csv columns matched: bin='fasta' completeness='completeness' contamination='contamination'
+2026-11-09 23:38:19  [WARNING ]  hyphaesbin.clustering           [eukcc] EukCC single failed for bin_007.fasta (rc=201): 09-11-2026 23:38:18:  No placement marker genes found for bin_007_metaeuk_cleaned.faa. | 09-11-2026 23:38:18:  Wrote output to: /tmp/eukcc_bin_007_ksyn_pb0/out/eukcc.tsv | ERROR conda.cli.main_run:execute(148): `conda run eukcc single --db /DATA_LUN/skkumara/databases/eukcc2_db_ver_1.1/ --out /tmp/eukcc_bin_007_ksyn_pb0/out --threads 32 /tmp/eukcc_bin_007_ksyn_pb0/bin_007.fa` failed. (See above for error)
+2026-11-09 23:41:22  [INFO    ]  hyphaesbin.clustering           eukcc.csv columns matched: bin='fasta' completeness='completeness' contamination='contamination'
+2026-11-09 23:43:37  [INFO    ]  hyphaesbin.clustering           eukcc.csv columns matched: bin='fasta' completeness='completeness' contamination='contamination'
+2026-11-09 23:46:29  [INFO    ]  hyphaesbin.clustering           eukcc.csv columns matched: bin='fasta' completeness='completeness' contamination='contamination'
+2026-11-09 23:48:05  [INFO    ]  hyphaesbin.clustering           eukcc.csv columns matched: bin='fasta' completeness='completeness' contamination='contamination'
+2026-11-09 23:50:35  [INFO    ]  hyphaesbin.clustering           eukcc.csv columns matched: bin='fasta' completeness='completeness' contamination='contamination'
+2026-11-09 23:51:31  [INFO    ]  hyphaesbin.clustering           eukcc.csv columns matched: bin='fasta' completeness='completeness' contamination='contamination'
+2026-11-09 23:53:01  [INFO    ]  hyphaesbin.clustering           eukcc.csv columns matched: bin='fasta' completeness='completeness' contamination='contamination'
+2026-11-09 23:55:43  [INFO    ]  hyphaesbin.clustering           eukcc.csv columns matched: bin='fasta' completeness='completeness' contamination='contamination'
+2026-11-09 23:56:25  [INFO    ]  hyphaesbin.clustering           eukcc.csv columns matched: bin='fasta' completeness='completeness' contamination='contamination'
+2026-11-09 23:59:33  [INFO    ]  hyphaesbin.clustering           eukcc.csv columns matched: bin='fasta' completeness='completeness' contamination='contamination'
+2026-11-10 00:00:23  [INFO    ]  hyphaesbin.clustering           eukcc.csv columns matched: bin='fasta' completeness='completeness' contamination='contamination'
+2026-11-10 00:01:22  [INFO    ]  hyphaesbin.clustering           eukcc.csv columns matched: bin='fasta' completeness='completeness' contamination='contamination'
+2026-11-10 00:01:22  [INFO    ]  hyphaesbin.clustering           [eukcc] EukCC single-per-bin done: 1762s, 15 bin(s) scored (some bins failed, see log) -> /home/skkumara/zostera_2000/runs/tnfcov/clustering/eukcc/eukcc.csv
+2026-11-10 00:01:22  [INFO    ]  hyphaesbin.clustering           [post_merge_consistency_check] skani dedup (ANI >= 99.0%)...
+2026-11-10 00:01:23  [INFO    ]  hyphaesbin.clustering           [post_merge_consistency_check] skani: 19 -> 19 bins (0 removed as redundant)
+2026-11-10 00:01:23  [INFO    ]  hyphaesbin.clustering           Wrote 19 final (deduplicated) bin(s) -> /home/skkumara/zostera_2000/runs/tnfcov/clustering/clusters_deduplicated
+2026-11-10 00:01:29  [INFO    ]  hyphaesbin.hyphaesbin.clustering.quality_gate  GATE  06_final_exported          not gated (final bins after dedup/merge (exported))  bins=19 noise(pool)=16.0% noise(eligible)=16.0% bp=90.0% sil=0.182 CH=5068 DB=1.719 kNN10=0.985 kNN50=0.981
+2026-11-10 00:01:29  [INFO    ]  hyphaesbin.clustering           eukcc.csv columns matched: bin='bin' completeness='completeness' contamination='contamination'
+2026-11-10 00:01:31  [INFO    ]  hyphaesbin.clustering           organelle_policy=separate: 2214 high-confidence organelle contig(s) left out of clusters_nuclear_only/ (clusters_deduplicated/ unchanged)
+2026-11-10 00:01:35  [INFO    ]  hyphaesbin.clustering           Wrote: /home/skkumara/zostera_2000/runs/tnfcov/clustering/cluster_assignments.tsv, /home/skkumara/zostera_2000/runs/tnfcov/clustering/cluster_summary.tsv, /home/skkumara/zostera_2000/runs/tnfcov/clustering/unclustered.tsv, /home/skkumara/zostera_2000/runs/tnfcov/clustering/cluster_quality.json, /home/skkumara/zostera_2000/runs/tnfcov/clustering/clustering_manifest.json, /home/skkumara/zostera_2000/runs/tnfcov/clustering/clustering_stats.json, /home/skkumara/zostera_2000/runs/tnfcov/clustering/clustering_config.json
+2026-11-10 00:01:35  [INFO    ]  hyphaesbin.clustering           
+2026-11-10 00:01:35  [INFO    ]  hyphaesbin.clustering           ====================================================================
+2026-11-10 00:01:35  [INFO    ]  hyphaesbin.clustering             CLUSTERING v8.12-marker-free COMPLETE
+2026-11-10 00:01:35  [INFO    ]  hyphaesbin.clustering             Contigs total        : 91,537
+2026-11-10 00:01:35  [INFO    ]  hyphaesbin.clustering             Clustered (eligible) : 91,537
+2026-11-10 00:01:35  [INFO    ]  hyphaesbin.clustering             Excluded (too_short) : 0
+2026-11-10 00:01:35  [INFO    ]  hyphaesbin.clustering             Excluded (invalid)   : 0
+2026-11-10 00:01:35  [INFO    ]  hyphaesbin.clustering             HDBSCAN bins         : 21 (backend=cpu)
+2026-11-10 00:01:35  [INFO    ]  hyphaesbin.clustering             After filter         : 19
+2026-11-10 00:01:35  [INFO    ]  hyphaesbin.clustering             After dedup          : 19
+2026-11-10 00:01:35  [INFO    ]  hyphaesbin.clustering             EukCC merges         : 0 (skipped_disabled_in_config)
+2026-11-10 00:01:35  [INFO    ]  hyphaesbin.clustering             Final bins           : 19
+2026-11-10 00:01:35  [INFO    ]  hyphaesbin.clustering             Recruited short      : 0 contigs (0.0 Mb) in final bins
+2026-11-10 00:01:35  [INFO    ]  hyphaesbin.clustering             Unbinned             : 14,634 (all contigs)
+2026-11-10 00:01:35  [INFO    ]  hyphaesbin.clustering             Unbinned (eligible)  : 14,634 (16.0% of 91,537)
+2026-11-10 00:01:35  [INFO    ]  hyphaesbin.clustering             Silhouette           : {'computed': False, 'reason': 'disabled_in_config'}
+2026-11-10 00:01:35  [INFO    ]  hyphaesbin.clustering             non_deduplicated dir : /home/skkumara/zostera_2000/runs/tnfcov/clustering/clusters_non_deduplicated
+2026-11-10 00:01:35  [INFO    ]  hyphaesbin.clustering             deduplicated dir     : /home/skkumara/zostera_2000/runs/tnfcov/clustering/clusters_deduplicated
+2026-11-10 00:01:35  [INFO    ]  hyphaesbin.clustering             Summary              : /home/skkumara/zostera_2000/runs/tnfcov/clustering/cluster_summary.tsv
+2026-11-10 00:01:35  [INFO    ]  hyphaesbin.clustering             Time                 : 1960s (32.7min)
+2026-11-10 00:01:35  [INFO    ]  hyphaesbin.clustering           ====================================================================
+2026-11-10 00:01:36  [INFO    ]  hyphaesbin.modality_runs        
+2026-11-10 00:01:36  [INFO    ]  hyphaesbin.modality_runs        MULTI-RUN SUMMARY (runs/runs_summary.tsv)
+2026-11-10 00:01:36  [INFO    ]  hyphaesbin.modality_runs          tag  modalities  encoder  encoder_s  clustering  clustering_s  bins  total_Mb  phase1_copied  latents_copied
+2026-11-10 00:01:36  [INFO    ]  hyphaesbin.modality_runs          tetnfcov  tnf+te+cov  ok  886.9  ok  2010.9  18  388.0    
+2026-11-10 00:01:36  [INFO    ]  hyphaesbin.modality_runs          tnfcov  tnf+cov  ok  171.3  ok  1960.4  19  395.8  tnf,cov  
+2026-11-10 00:01:36  [INFO    ]  hyphaesbin.compare_runs         RESULTS  2 run(s) exported side by side (no automatic winner) -> /home/skkumara/zostera_2000/results/runs_comparison.tsv
+2026-11-10 00:01:36  [INFO    ]  hyphaesbin.main                 
+2026-11-10 00:01:36  [INFO    ]  hyphaesbin.main                 MULTI-RUN DONE in 1.40 hours -> /home/skkumara/zostera_2000/runs  results: /home/skkumara/zostera_2000/results
